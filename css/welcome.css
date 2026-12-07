@@ -1,39 +1,28 @@
 
 /* =========================================================
    TFM CINEMATIC WELCOME SCREEN
-   Unified Responsive Design
-   Desktop / Tablet / Mobile
+   Full Responsive Design - Desktop / Tablet / Mobile
 ========================================================= */
 
-.tfm-welcome,
-.tfm-welcome * {
-  box-sizing: border-box;
-}
+/* ===== Main Welcome Screen ===== */
 
 .tfm-welcome {
   position: fixed;
   inset: 0;
   z-index: 10000;
-
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-
-  min-width: 0;
-  min-height: 0;
-
   display: grid;
   place-items: center;
-
-  padding: 24px 16px;
-
   overflow: hidden;
-  isolation: isolate;
-
   background: #101b2c;
   color: #fff;
-
+  isolation: isolate;
   transition: opacity .85s ease, visibility .85s ease;
+  box-sizing: border-box;
+}
+
+.tfm-welcome,
+.tfm-welcome * {
+  box-sizing: border-box;
 }
 
 .tfm-welcome.is-leaving {
@@ -48,7 +37,6 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-
   background:
     linear-gradient(
       90deg,
@@ -57,43 +45,30 @@
       rgba(8,17,31,.88)
     ),
     url('../assets/images/facade.jpg') center 43% / cover no-repeat;
-
   transform: scale(1.06);
   animation: tfmWelcomeZoom 12s ease-out forwards;
 }
 
-.tfm-welcome::after {
+.tfm-welcome:after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-
   background: radial-gradient(
     ellipse at center,
     transparent 15%,
     rgba(3,10,20,.42) 100%
   );
-
   pointer-events: none;
 }
 
 /* ===== Main Content ===== */
 
 .tfm-welcome__content {
-  position: relative;
-  z-index: 1;
-
   width: min(92%, 680px);
   max-height: 100%;
-
-  min-width: 0;
-
-  padding: 28px 24px;
-
-  margin: auto;
-
+  padding: 34px 24px;
   text-align: center;
-
   animation: tfmWelcomeRise 1.1s .15s both;
 }
 
@@ -102,28 +77,20 @@
 .tfm-welcome__logo-wrap {
   width: 112px;
   height: 112px;
-
-  margin: 0 auto 18px;
+  margin: 0 auto 20px;
   padding: 7px;
-
   border: 1px solid rgba(215,180,105,.8);
   border-radius: 50%;
-
   background: #fff;
-
   box-shadow:
     0 0 0 8px rgba(205,166,91,.09),
     0 12px 42px #0008;
-
   overflow: hidden;
 }
 
 .tfm-welcome__logo {
-  display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: contain;
   border-radius: 50%;
 }
@@ -132,24 +99,18 @@
 
 .tfm-welcome__eyebrow {
   margin: 0 0 8px;
-
   color: #e0c58e;
-
   font-size: 15px;
   letter-spacing: 3px;
 }
 
 .tfm-welcome h1 {
   margin: 0;
-
   color: #fff;
-
   font-size: clamp(34px, 7vw, 62px);
   font-weight: 800;
-  line-height: 1.3;
-
+  line-height: 1.35;
   text-shadow: 0 4px 22px #0008;
-
   overflow-wrap: break-word;
 }
 
@@ -161,9 +122,7 @@
 .tfm-welcome__line {
   width: 88px;
   height: 2px;
-
-  margin: 16px auto;
-
+  margin: 18px auto;
   background: linear-gradient(
     90deg,
     transparent,
@@ -174,158 +133,45 @@
 
 .tfm-welcome__tagline {
   margin: 0;
-
   color: #f6e8c8;
-
   font-size: clamp(19px, 3vw, 25px);
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .tfm-welcome__description {
-  margin: 10px 0 22px;
-
+  margin: 10px 0 28px;
   color: #e0e5ec;
-
   font-size: 15px;
-  line-height: 1.7;
-}
-
-/* ===== Language Selection ===== */
-
-.tfm-welcome-open .tfm-language-switcher {
-  display: none !important;
-}
-
-.tfm-welcome__language-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  margin: 0 0 10px;
-
-  color: #e5d1a5;
-
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .4px;
-}
-
-.tfm-welcome__globe {
-  font-size: 18px;
-}
-
-.tfm-welcome__languages {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 9px;
-
-  margin: 0 auto 20px;
-}
-
-.tfm-welcome__language {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  padding: 9px 16px;
-
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 999px;
-
-  background: rgba(255,255,255,.08);
-  color: #fff;
-
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-
-  cursor: pointer;
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  transition:
-    background .2s,
-    border-color .2s,
-    transform .2s;
-}
-
-.tfm-welcome__language:hover {
-  transform: translateY(-2px);
-  border-color: #d8b36b;
-}
-
-.tfm-welcome__language.is-selected {
-  border-color: #e0c17b;
-
-  background: linear-gradient(
-    135deg,
-    rgba(216,179,107,.28),
-    rgba(255,255,255,.12)
-  );
-
-  box-shadow: 0 0 0 2px rgba(216,179,107,.12);
-}
-
-.tfm-welcome__flag {
-  display: inline-block;
-  flex-shrink: 0;
-
-  width: 34px;
-  height: 23px;
-
-  object-fit: cover;
-  border-radius: 3px;
-
-  vertical-align: middle;
-}
-
-.tfm-welcome[dir="ltr"] .tfm-welcome__enter {
-  direction: ltr;
+  line-height: 1.8;
 }
 
 /* ===== Action Buttons ===== */
 
 .tfm-welcome__actions {
   display: flex;
-  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-
+  align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .tfm-welcome__enter {
   min-width: 190px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-
+  gap: 22px;
   padding: 14px 25px;
-
   border: 1px solid #e5c783;
   border-radius: 999px;
-
   background: linear-gradient(135deg, #e3c47e, #b88b42);
   color: #172337;
-
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
-
   cursor: pointer;
-
   box-shadow: 0 9px 30px #0004;
-
   transition: transform .25s, box-shadow .25s;
 }
 
@@ -345,14 +191,12 @@
   border: 0;
   background: transparent;
   color: #f1eadc;
-
   font: inherit;
   cursor: pointer;
 }
 
 .tfm-welcome__skip {
   padding: 12px 15px;
-
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-color: #b99a61;
@@ -362,21 +206,16 @@
 
 .tfm-welcome__sound-note {
   min-height: 22px;
-
-  margin: 18px 0 8px;
-
+  margin: 22px 0 8px;
   color: #c9d0da;
-
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .tfm-welcome__mute {
   padding: 7px 12px;
-
   border: 1px solid #ffffff35;
   border-radius: 999px;
-
   color: #e8d6ae;
   font-size: 12px;
 }
@@ -385,27 +224,22 @@
 
 .tfm-welcome__corner {
   position: absolute;
-
   width: 100px;
   height: 100px;
-
   border-color: #d6b16c66;
   border-style: solid;
-
   pointer-events: none;
 }
 
 .tfm-welcome__corner--one {
   top: 22px;
   left: 22px;
-
   border-width: 1px 0 0 1px;
 }
 
 .tfm-welcome__corner--two {
   right: 22px;
   bottom: 22px;
-
   border-width: 0 1px 1px 0;
 }
 
@@ -430,82 +264,172 @@
 }
 
 /* =========================================================
-   TABLET
+   LANGUAGE SELECTION
+========================================================= */
+
+.tfm-welcome-open .tfm-language-switcher {
+  display: none !important;
+}
+
+.tfm-welcome__language-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #e5d1a5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+.tfm-welcome__globe {
+  font-size: 18px;
+}
+
+.tfm-welcome__languages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 0 auto 24px;
+}
+
+.tfm-welcome__language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background .2s,
+    border-color .2s,
+    transform .2s;
+}
+
+.tfm-welcome__language:hover {
+  transform: translateY(-2px);
+  border-color: #d8b36b;
+}
+
+.tfm-welcome__language.is-selected {
+  border-color: #e0c17b;
+  background: linear-gradient(
+    135deg,
+    rgba(216,179,107,.28),
+    rgba(255,255,255,.12)
+  );
+  box-shadow: 0 0 0 2px rgba(216,179,107,.12);
+}
+
+.tfm-welcome__flag {
+  width: 34px;
+  height: 23px;
+  object-fit: cover;
+  border-radius: 3px;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.tfm-welcome[dir="ltr"] .tfm-welcome__enter {
+  direction: ltr;
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
 ========================================================= */
 
 @media (max-width: 900px) {
   .tfm-welcome {
-    padding: 16px;
+    padding: 20px 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-items: center;
   }
 
   .tfm-welcome__content {
     width: min(94%, 620px);
-    padding: 22px 18px;
+    padding: 28px 20px;
   }
 
   .tfm-welcome__logo-wrap {
-    width: 92px;
-    height: 92px;
+    width: 100px;
+    height: 100px;
   }
 
   .tfm-welcome h1 {
-    font-size: clamp(30px, 6vw, 48px);
+    font-size: clamp(32px, 6vw, 48px);
   }
 
   .tfm-welcome__languages {
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
 }
 
 /* =========================================================
-   MOBILE
+   MOBILE RESPONSIVE
 ========================================================= */
 
 @media (max-width: 600px) {
   .tfm-welcome {
-    padding:
-      max(10px, env(safe-area-inset-top))
-      12px
-      max(10px, env(safe-area-inset-bottom));
-
-    display: grid;
-    place-items: center;
-
-    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .tfm-welcome__content {
     width: 100%;
-    max-width: 460px;
-
-    max-height: 100%;
-
-    padding: 12px 10px;
+    max-width: 100%;
+    max-height: none;
+    padding: 20px 18px;
     margin: auto;
   }
 
+  /* Logo */
   .tfm-welcome__logo-wrap {
-    width: clamp(56px, 10vh, 76px);
-    height: clamp(56px, 10vh, 76px);
-
+    width: 78px;
+    height: 78px;
     padding: 5px;
-    margin: 0 auto 9px;
-
+    margin: 0 auto 12px;
     box-shadow:
       0 0 0 5px rgba(205,166,91,.09),
       0 8px 25px #0008;
   }
 
+  /* Heading */
   .tfm-welcome__eyebrow {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
   }
 
   .tfm-welcome h1 {
-    font-size: clamp(25px, 7vw, 36px);
-    line-height: 1.25;
+    font-size: clamp(27px, 8vw, 38px);
+    line-height: 1.3;
   }
 
   .tfm-welcome h1 span {
@@ -514,86 +438,94 @@
 
   .tfm-welcome__line {
     width: 65px;
-    margin: 8px auto;
+    margin: 11px auto;
   }
 
+  /* Tagline */
   .tfm-welcome__tagline {
-    font-size: clamp(14px, 4vw, 19px);
-    line-height: 1.4;
+    font-size: clamp(16px, 4.5vw, 20px);
+    line-height: 1.6;
   }
 
   .tfm-welcome__description {
-    margin: 6px 0 12px;
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 7px 0 17px;
   }
 
+  /* Language title */
   .tfm-welcome__language-title {
-    gap: 6px;
-    margin-bottom: 6px;
-    font-size: 11px;
+    font-size: 12px;
+    margin-bottom: 9px;
   }
 
-  .tfm-welcome__globe {
-    font-size: 15px;
-  }
-
+  /* Language buttons */
   .tfm-welcome__languages {
-    gap: 6px;
-    margin: 0 auto 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 auto 17px;
+    max-width: 100%;
   }
 
   .tfm-welcome__language {
-    gap: 5px;
-    padding: 7px 9px;
-    font-size: 10px;
+    padding: 8px 11px;
+    gap: 6px;
+    font-size: 11px;
+    white-space: nowrap;
   }
 
   .tfm-welcome__flag {
-    width: 23px;
-    height: 16px;
+    width: 25px;
+    height: 17px;
+    border-radius: 3px;
   }
 
+  /* Buttons */
   .tfm-welcome__actions {
     width: 100%;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 5px;
+    justify-content: center;
+    gap: 8px;
   }
 
   .tfm-welcome__enter {
     width: 100%;
     min-width: 0;
-    min-height: 43px;
-
-    padding: 9px 14px;
-    gap: 10px;
-
-    font-size: 13px;
+    min-height: 48px;
+    padding: 12px 18px;
+    gap: 12px;
+    justify-content: center;
+    font-size: 14px;
   }
 
   .tfm-welcome__skip {
     width: 100%;
-    padding: 6px 8px;
-    font-size: 11px;
+    padding: 9px;
+    font-size: 12px;
   }
 
+  /* Sound */
   .tfm-welcome__sound-note {
-    min-height: 0;
-    margin: 8px 0 5px;
-
-    font-size: 9px;
-    line-height: 1.4;
+    min-height: auto;
+    margin: 13px 0 9px;
+    font-size: 10px;
+    line-height: 1.7;
   }
 
   .tfm-welcome__mute {
-    padding: 5px 10px;
-    font-size: 10px;
+    padding: 7px 13px;
+    font-size: 11px;
   }
 
+  /* Corners */
   .tfm-welcome__corner {
-    width: 28px;
-    height: 28px;
+    width: 35px;
+    height: 35px;
   }
 
   .tfm-welcome__corner--one {
@@ -605,6 +537,11 @@
     right: 9px;
     bottom: 9px;
   }
+
+  /* Background */
+  .tfm-welcome__backdrop {
+    background-position: center center;
+  }
 }
 
 /* =========================================================
@@ -612,108 +549,104 @@
 ========================================================= */
 
 @media (max-width: 380px) {
+  .tfm-welcome {
+    padding: 8px 0;
+  }
+
   .tfm-welcome__content {
-    padding: 8px 7px;
+    padding: 15px 13px;
   }
 
   .tfm-welcome__logo-wrap {
-    width: 54px;
-    height: 54px;
-    margin-bottom: 7px;
-  }
-
-  .tfm-welcome h1 {
-    font-size: 25px;
-  }
-
-  .tfm-welcome__tagline {
-    font-size: 14px;
-  }
-
-  .tfm-welcome__description {
-    font-size: 10px;
+    width: 68px;
+    height: 68px;
     margin-bottom: 9px;
   }
 
-  .tfm-welcome__languages {
-    gap: 4px;
-    margin-bottom: 8px;
+  .tfm-welcome__eyebrow {
+    font-size: 10px;
+  }
+
+  .tfm-welcome h1 {
+    font-size: 27px;
+  }
+
+  .tfm-welcome__tagline {
+    font-size: 15px;
+  }
+
+  .tfm-welcome__description {
+    font-size: 11px;
+    margin-bottom: 13px;
   }
 
   .tfm-welcome__language {
-    padding: 6px 7px;
-    font-size: 9px;
+    padding: 7px 9px;
+    font-size: 10px;
   }
 
-  .tfm-welcome__flag {
-    width: 20px;
-    height: 14px;
+  .tfm-welcome__languages {
+    gap: 5px;
+    margin-bottom: 13px;
   }
 
   .tfm-welcome__sound-note {
-    margin-top: 6px;
+    margin-top: 9px;
+  }
+
+  .tfm-welcome__enter {
+    min-height: 44px;
+    font-size: 13px;
   }
 }
 
 /* =========================================================
-   SHORT SCREENS / LANDSCAPE PHONES
+   LANDSCAPE PHONES
 ========================================================= */
 
-@media (max-height: 680px) and (max-width: 900px) {
+@media (max-height: 550px) and (max-width: 900px) {
   .tfm-welcome {
-    padding-top: 6px;
-    padding-bottom: 6px;
+    align-items: flex-start;
+    padding: 8px 0;
   }
 
   .tfm-welcome__content {
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 
   .tfm-welcome__logo-wrap {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 5px;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 8px;
   }
 
-  .tfm-welcome__language-title {
+  .tfm-welcome__eyebrow {
     margin-bottom: 4px;
   }
 
-  .tfm-welcome__languages {
-    gap: 4px;
-    margin-bottom: 6px;
-  }
-
-  .tfm-welcome__language {
-    padding: 5px 8px;
+  .tfm-welcome h1 {
+    font-size: 30px;
   }
 
   .tfm-welcome__line {
-    margin: 5px auto;
+    margin: 8px auto;
   }
 
   .tfm-welcome__description {
-    margin: 3px 0 6px;
+    margin: 5px 0 10px;
+  }
+
+  .tfm-welcome__languages {
+    margin-bottom: 10px;
+  }
+
+  .tfm-welcome__language {
+    padding: 6px 10px;
   }
 
   .tfm-welcome__sound-note {
-    margin: 4px 0;
-  }
-
-  .tfm-welcome__corner {
-    display: none;
-  }
-}
-
-@media (max-height: 520px) and (max-width: 900px) {
-  .tfm-welcome__logo-wrap,
-  .tfm-welcome__sound-note {
-    display: none;
-  }
-
-  .tfm-welcome__description {
-    margin-bottom: 5px;
+    margin-top: 8px;
   }
 }
 
@@ -729,3 +662,186 @@
   }
 }
 
+
+/* =========================================================
+   FINAL RESPONSIVE FIX
+   Keep the welcome screen visible and let short screens scroll.
+========================================================= */
+
+.tfm-welcome {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  padding: 24px 12px;
+  overflow-x: clip;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tfm-welcome__content {
+  width: min(92%, 680px);
+  max-width: 100%;
+  max-height: none;
+  min-width: 0;
+  padding: 28px 20px;
+  margin: auto;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .tfm-welcome {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: 18px 12px;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .tfm-welcome__content {
+    width: min(94%, 620px);
+    max-height: none;
+    padding: 20px 16px;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .tfm-welcome {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    padding: max(12px, env(safe-area-inset-top)) 12px
+             max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .tfm-welcome__content {
+    width: 100%;
+    max-width: 460px;
+    max-height: none;
+    padding: 18px 12px;
+    margin: auto;
+    overflow: visible;
+  }
+
+  .tfm-welcome__logo-wrap {
+    width: clamp(58px, 14vw, 78px);
+    height: clamp(58px, 14vw, 78px);
+    margin-bottom: 10px;
+  }
+
+  .tfm-welcome__language-title {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .tfm-welcome__languages {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .tfm-welcome__language {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .tfm-welcome__flag {
+    width: 23px;
+    height: 16px;
+  }
+
+  .tfm-welcome h1 {
+    font-size: clamp(25px, 7.5vw, 36px);
+    line-height: 1.25;
+  }
+
+  .tfm-welcome__line {
+    margin: 9px auto;
+  }
+
+  .tfm-welcome__tagline {
+    font-size: clamp(15px, 4.3vw, 19px);
+    line-height: 1.5;
+  }
+
+  .tfm-welcome__description {
+    margin: 6px 0 13px;
+    font-size: 12px;
+  }
+
+  .tfm-welcome__actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .tfm-welcome__enter,
+  .tfm-welcome__skip {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .tfm-welcome__enter {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .tfm-welcome__skip {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .tfm-welcome__sound-note {
+    min-height: 0;
+    margin: 10px 0 7px;
+    font-size: 10px;
+  }
+
+  .tfm-welcome__mute {
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  .tfm-welcome__corner {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Compact spacing on short phones, while preserving vertical scrolling. */
+@media (max-height: 680px) and (max-width: 900px) {
+  .tfm-welcome {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .tfm-welcome__content {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .tfm-welcome__logo-wrap {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 6px;
+  }
+
+  .tfm-welcome__language-title { margin-bottom: 4px; }
+  .tfm-welcome__languages { margin-bottom: 7px; gap: 5px; }
+  .tfm-welcome__language { padding: 5px 8px; }
+  .tfm-welcome__line { margin: 6px auto; }
+  .tfm-welcome__description { margin: 4px 0 7px; }
+  .tfm-welcome__sound-note { margin: 5px 0; }
+}
