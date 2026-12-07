@@ -3020,3 +3020,31 @@ body.tfm-welcome-open nav {
 body:not(.tfm-welcome-open) .site-header {
   display: block;
 }
+
+/* MOBILE OVERFLOW FIX: stack admission/info cards on narrow screens. */
+@media (max-width: 600px) {
+  .tfm-info-section .tfm-info-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 18px !important;
+  }
+
+  .tfm-info-section .tfm-info-card {
+    flex: 0 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  img, video, iframe, table {
+    max-width: 100%;
+  }
+}
