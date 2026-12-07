@@ -1,5 +1,5 @@
 
-/* TFM multilingual welcome — language choice + improved browser voice */
+/* TFM multilingual welcome — fixed visibility + language choice */
 (() => {
   "use strict";
 
@@ -7,17 +7,29 @@
   if (!screen) return;
 
   const $ = (id) => document.getElementById(id);
+
   const enter = $("tfmWelcomeEnter");
   const skip = $("tfmWelcomeSkip");
   const mute = $("tfmWelcomeMute");
   const muteText = $("tfmWelcomeMuteText");
   const note = $("tfmWelcomeNote");
-  const languageButtons = [...screen.querySelectorAll("[data-welcome-lang]")];
+
+  const languageButtons = [
+    ...screen.querySelectorAll("[data-welcome-lang]")
+  ];
+
+  // Stop safely if required welcome elements are missing.
+  if (!enter || !skip || !mute || !muteText || !note) {
+    console.error("TFM Welcome: Required elements are missing.");
+    return;
+  }
 
   const KEY = "tfm-site-language";
 
-  // AI-generated Egyptian Arabic female welcome recording (HeyGen).
-  const AR_WELCOME_AUDIO = "https://resource2.heygen.ai/text_to_speech/e3070d0ee86149bda3699e3edde89116/720ec24d71b94d42a06a074650f7076b/id=b329955d438649f89f61f4d24b4c4edd.mp3";
+  // AI-generated Egyptian Arabic female welcome recording.
+  const AR_WELCOME_AUDIO =
+    "https://resource2.heygen.ai/text_to_speech/e3070d0ee86149bda3699e3edde89116/720ec24d71b94d42a06a074650f7076b/id=b329955d438649f89f61f4d24b4c4edd.mp3";
+
   let welcomeAudio = null;
 
   const COPY = {
@@ -28,12 +40,14 @@
       tagline: "بوابتكم نحو المعرفة والتميز",
       description: "حيث يبدأ الطموح… ويُصنع المستقبل",
       enter: "ابدأ رحلتك",
+      continue: "الدخول إلى الموقع",
       skip: "تخطي المقدمة",
       note: "اضغطي «ابدأ رحلتك» لسماع الترحيب والدخول إلى الموقع",
       mute: "الصوت مفعّل",
       muted: "الصوت مكتوم",
       preparing: "جاري تجهيز الترحيب...",
       speaking: "جاري الترحيب بكم...",
+      finished: "انتهى الترحيب. يمكنك الآن الدخول إلى الموقع",
       greeting: "أهلاً بيكم في معاهد تي إف إم قنا. مبسوطين بوجودكم معانا. اكتشفوا برامجنا وخدماتنا، وابدأوا رحلتكم نحو المعرفة والتميز. معاهد تي إف إم قنا، مستقبلكم بيبدأ من هنا!",
       noVoice: "لم يتوفر صوت عربي مناسب على هذا الجهاز. يمكنك متابعة الدخول أو تجربة جهاز آخر."
     },
@@ -45,12 +59,14 @@
       tagline: "Your Gateway to Knowledge and Excellence",
       description: "Where ambition begins and the future takes shape.",
       enter: "Start Your Journey",
+      continue: "Enter Website",
       skip: "Skip Intro",
       note: "Press “Start Your Journey” to hear our welcome message",
       mute: "Sound On",
       muted: "Sound Off",
       preparing: "Preparing your welcome...",
       speaking: "A warm welcome to you...",
+      finished: "The welcome message has ended. You can now enter the website.",
       greeting: "Welcome to TFM Institutes Qena. We are delighted to have you here. Explore our academic programs and services, and begin your journey toward knowledge and excellence. TFM Institutes Qena. Your future starts here.",
       noVoice: "An English voice is not available on this device. You can continue or try another device."
     },
@@ -62,12 +78,14 @@
       tagline: "Ваш путь к знаниям и совершенству",
       description: "Здесь начинается стремление и создаётся будущее.",
       enter: "Начать путешествие",
+      continue: "Перейти на сайт",
       skip: "Пропустить вступление",
       note: "Нажмите «Начать путешествие», чтобы услышать приветствие",
       mute: "Звук включён",
       muted: "Звук выключен",
       preparing: "Подготавливаем приветствие...",
       speaking: "Рады приветствовать вас...",
+      finished: "Приветствие завершено. Теперь вы можете перейти на сайт.",
       greeting: "Добро пожаловать в институты TFM в Кене. Мы рады видеть вас. Познакомьтесь с нашими образовательными программами и услугами и начните свой путь к знаниям и успеху. Институты TFM в Кене. Ваше будущее начинается здесь.",
       noVoice: "На этом устройстве нет доступного русского голоса. Вы можете продолжить или попробовать другое устройство."
     }
@@ -83,6 +101,7 @@
   let soundEnabled = true;
   let voices = [];
   let speaking = false;
+  let greetingFinished = false;
 
   const hasSpeech = () =>
     "speechSynthesis" in window &&
@@ -96,14 +115,19 @@
 
   if (hasSpeech()) {
     loadVoices();
-    window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+
+    window.speechSynthesis.addEventListener?.(
+      "voiceschanged",
+      loadVoices
+    );
   }
 
   function chooseVoice(lang) {
     loadVoices();
 
-    const prefix = lang === "ar" ? "ar" :
-                   lang === "en" ? "en" : "ru";
+    const prefix =
+      lang === "ar" ? "ar" :
+      lang === "en" ? "en" : "ru";
 
     const matches = voices.filter(v =>
       (v.lang || "").toLowerCase().startsWith(prefix)
@@ -139,27 +163,59 @@
     if (!COPY[lang]) lang = "ar";
 
     selectedLang = lang;
+
     const c = COPY[lang];
 
     languageButtons.forEach(btn => {
       const active = btn.dataset.welcomeLang === lang;
+
       btn.classList.toggle("is-selected", active);
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    $("tfmWelcomeLanguageTitle").querySelector("span:last-child").textContent = c.langTitle;
-    $("tfmWelcomeEyebrow").textContent = c.eyebrow;
-    $("tfmWelcomeHeading").innerHTML = c.heading;
-    $("tfmWelcomeTagline").textContent = c.tagline;
-    $("tfmWelcomeDescription").textContent = c.description;
-    $("tfmWelcomeEnterText").textContent = c.enter;
+    const languageTitle = $("tfmWelcomeLanguageTitle");
+    const languageTitleText =
+      languageTitle?.querySelector("span:last-child");
+
+    if (languageTitleText) {
+      languageTitleText.textContent = c.langTitle;
+    }
+
+    if ($("tfmWelcomeEyebrow")) {
+      $("tfmWelcomeEyebrow").textContent = c.eyebrow;
+    }
+
+    if ($("tfmWelcomeHeading")) {
+      $("tfmWelcomeHeading").innerHTML = c.heading;
+    }
+
+    if ($("tfmWelcomeTagline")) {
+      $("tfmWelcomeTagline").textContent = c.tagline;
+    }
+
+    if ($("tfmWelcomeDescription")) {
+      $("tfmWelcomeDescription").textContent = c.description;
+    }
+
+    if ($("tfmWelcomeEnterText")) {
+      $("tfmWelcomeEnterText").textContent =
+        greetingFinished ? c.continue : c.enter;
+    }
 
     skip.textContent = c.skip;
-    note.textContent = c.note;
     muteText.textContent = soundEnabled ? c.mute : c.muted;
 
+    if (speaking) {
+      note.textContent = c.speaking;
+    } else if (greetingFinished) {
+      note.textContent = c.finished;
+    } else {
+      note.textContent = c.note;
+    }
+
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir =
+      lang === "ar" ? "rtl" : "ltr";
 
     try {
       localStorage.setItem(KEY, lang);
@@ -177,77 +233,127 @@
     if (welcomeAudio) {
       welcomeAudio.pause();
       welcomeAudio.currentTime = 0;
+
       welcomeAudio.onplaying = null;
       welcomeAudio.onended = null;
       welcomeAudio.onerror = null;
+
       welcomeAudio = null;
     }
   }
 
   function stopAllSpeech() {
     stopWelcomeAudio();
-    if (hasSpeech()) window.speechSynthesis.cancel();
+
+    if (hasSpeech()) {
+      window.speechSynthesis.cancel();
+    }
+
     speaking = false;
   }
 
+  // Close only after the visitor chooses to enter or skip.
   function closeWelcome() {
-    if (screen.classList.contains("is-leaving")) return;
+    if (
+      !screen.isConnected ||
+      screen.classList.contains("is-leaving")
+    ) {
+      return;
+    }
 
     stopAllSpeech();
 
     screen.classList.add("is-leaving");
     document.body.classList.remove("tfm-welcome-open");
 
-    window.setTimeout(() => screen.remove(), 900);
-
-    try {
-      sessionStorage.setItem("tfmWelcomeSeen", "1");
-    } catch (_) {}
+    window.setTimeout(() => {
+      screen.remove();
+    }, 900);
   }
 
-  // Play the same prerecorded Egyptian female voice on every device.
+  function finishGreeting() {
+    speaking = false;
+    greetingFinished = true;
+
+    enter.disabled = false;
+
+    $("tfmWelcomeEnterText").textContent =
+      COPY[selectedLang].continue;
+
+    note.textContent = COPY[selectedLang].finished;
+  }
+
+  // Play the prerecorded Egyptian Arabic welcome.
   function startArabicAudio() {
     if (!screen.isConnected || speaking) return;
 
     stopAllSpeech();
+
     welcomeAudio = new Audio(AR_WELCOME_AUDIO);
     welcomeAudio.preload = "auto";
     welcomeAudio.volume = 1;
 
     welcomeAudio.onplaying = () => {
       speaking = true;
-      $("tfmWelcomeEnterText").textContent = COPY.ar.speaking;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY.ar.speaking;
+
       note.textContent = COPY.ar.speaking;
     };
 
+    // Audio ending must NOT close the welcome screen.
     welcomeAudio.onended = () => {
-      speaking = false;
-      closeWelcome();
+      welcomeAudio = null;
+      finishGreeting();
     };
 
     welcomeAudio.onerror = () => {
       speaking = false;
+      greetingFinished = true;
+
       enter.disabled = false;
-      $("tfmWelcomeEnterText").textContent = COPY.ar.enter;
-      note.textContent = "تعذر تشغيل التسجيل الصوتي. تأكدي من اتصال الإنترنت أو اضغطي تخطي المقدمة.";
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].continue;
+
+      note.textContent =
+        "تعذر تشغيل التسجيل الصوتي. تأكدي من اتصال الإنترنت أو اضغطي للدخول إلى الموقع.";
+
       welcomeAudio = null;
     };
 
     const playRequest = welcomeAudio.play();
-    if (playRequest && typeof playRequest.catch === "function") {
-      playRequest.catch((error) => {
-        console.warn("TFM Arabic welcome audio error:", error);
+
+    if (
+      playRequest &&
+      typeof playRequest.catch === "function"
+    ) {
+      playRequest.catch(error => {
+        console.warn(
+          "TFM Arabic welcome audio error:",
+          error
+        );
+
         if (!screen.isConnected) return;
+
         speaking = false;
+        greetingFinished = true;
+
         enter.disabled = false;
-        $("tfmWelcomeEnterText").textContent = COPY.ar.enter;
-        note.textContent = "تعذر تشغيل التسجيل الصوتي. تأكدي من اتصال الإنترنت أو اضغطي تخطي المقدمة.";
+
+        $("tfmWelcomeEnterText").textContent =
+          COPY[selectedLang].continue;
+
+        note.textContent =
+          "تعذر تشغيل التسجيل الصوتي. تأكدي من اتصال الإنترنت أو اضغطي للدخول إلى الموقع.";
+
         welcomeAudio = null;
       });
     }
   }
 
-  // English and Russian continue using the browser's available voices.
+  // English and Russian use available browser voices.
   function startSpeech() {
     if (!screen.isConnected || speaking) return;
 
@@ -258,7 +364,13 @@
 
     if (!hasSpeech()) {
       note.textContent = COPY[selectedLang].noVoice;
+
+      greetingFinished = true;
       enter.disabled = false;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].continue;
+
       return;
     }
 
@@ -266,11 +378,18 @@
 
     if (!voice) {
       note.textContent = COPY[selectedLang].noVoice;
+
+      greetingFinished = true;
       enter.disabled = false;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].continue;
+
       return;
     }
 
     const synth = window.speechSynthesis;
+
     synth.cancel();
 
     const utterance = new SpeechSynthesisUtterance(
@@ -279,33 +398,45 @@
 
     utterance.voice = voice;
     utterance.lang = VOICE_LANG[selectedLang];
-    utterance.rate = selectedLang === "ru" ? 0.91 : 0.9;
+    utterance.rate =
+      selectedLang === "ru" ? 0.91 : 0.9;
     utterance.pitch = 1.12;
     utterance.volume = 1;
 
     utterance.onstart = () => {
       speaking = true;
-      $("tfmWelcomeEnterText").textContent = COPY[selectedLang].speaking;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].speaking;
+
       note.textContent = COPY[selectedLang].speaking;
     };
 
-    utterance.onend = () => {
-      speaking = false;
-      closeWelcome();
-    };
+    // Speech ending must NOT close the welcome screen.
+    utterance.onend = finishGreeting;
 
-    utterance.onerror = (event) => {
+    utterance.onerror = event => {
       speaking = false;
-      console.warn("TFM welcome speech error:", event.error);
-      note.textContent = COPY[selectedLang].noVoice;
+
+      console.warn(
+        "TFM welcome speech error:",
+        event.error
+      );
+
+      greetingFinished = true;
       enter.disabled = false;
-      $("tfmWelcomeEnterText").textContent = COPY[selectedLang].enter;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].continue;
+
+      note.textContent = COPY[selectedLang].noVoice;
     };
 
     synth.resume();
     synth.speak(utterance);
   }
 
+  // Always show the welcome screen on page load.
   document.body.classList.add("tfm-welcome-open");
 
   let saved = "ar";
@@ -316,33 +447,40 @@
 
   setLanguage(saved, false);
 
+  // Language selection.
   languageButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       stopAllSpeech();
+
+      greetingFinished = false;
       enter.disabled = false;
 
       setLanguage(btn.dataset.welcomeLang, true);
     });
   });
 
+  // Main enter button.
   enter.addEventListener("click", () => {
     if (enter.disabled) return;
+
+    // If greeting has finished, enter the website.
+    if (greetingFinished || !soundEnabled) {
+      closeWelcome();
+      return;
+    }
 
     enter.disabled = true;
 
     $("tfmWelcomeEnterText").textContent =
       COPY[selectedLang].preparing;
 
-    if (!soundEnabled) {
-      closeWelcome();
-      return;
-    }
-
     startSpeech();
   });
 
+  // Skip introduction.
   skip.addEventListener("click", closeWelcome);
 
+  // Mute / unmute.
   mute.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
 
@@ -358,21 +496,27 @@
 
     if (!soundEnabled) {
       stopAllSpeech();
-      enter.disabled = false;
-      $("tfmWelcomeEnterText").textContent = COPY[selectedLang].enter;
-    }
 
-    note.textContent =
-      soundEnabled
-        ? COPY[selectedLang].note
-        : COPY[selectedLang].muted;
+      greetingFinished = true;
+      enter.disabled = false;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].continue;
+
+      note.textContent = COPY[selectedLang].finished;
+    } else {
+      greetingFinished = false;
+      enter.disabled = false;
+
+      $("tfmWelcomeEnterText").textContent =
+        COPY[selectedLang].enter;
+
+      note.textContent = COPY[selectedLang].note;
+    }
   });
 
-  try {
-    if (sessionStorage.getItem("tfmWelcomeSeen") === "1") {
-      screen.remove();
-      document.body.classList.remove("tfm-welcome-open");
-    }
-  } catch (_) {}
+  // IMPORTANT:
+  // No sessionStorage check that removes the welcome screen.
+  // No automatic closing when audio or speech ends.
 
 })();
