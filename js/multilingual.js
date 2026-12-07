@@ -79,8 +79,8 @@
         left: auto !important;
         right: auto !important;
         margin-inline-start: auto !important;
-        margin-right: auto !important;
-        order: 99;
+        margin-right: 0 !important;
+        order: 2;
         display: inline-flex !important;
         align-items: center;
         gap: 6px;
@@ -92,6 +92,7 @@
         visibility: visible !important;
         opacity: 1 !important;
         flex-shrink: 0;
+        min-width: 0;
         z-index: 1050;
       }
 
@@ -149,8 +150,8 @@
 
         #tfmLanguageSwitcher.tfm-language-switcher {
           margin-inline-start: auto !important;
-          margin-right: auto !important;
-          order: 99;
+          margin-right: 0 !important;
+          order: 2;
           display: inline-flex !important;
           visibility: visible !important;
           opacity: 1 !important;
