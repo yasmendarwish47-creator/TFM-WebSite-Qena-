@@ -3021,30 +3021,120 @@ body:not(.tfm-welcome-open) .site-header {
   display: block;
 }
 
-/* MOBILE OVERFLOW FIX: stack admission/info cards on narrow screens. */
-@media (max-width: 600px) {
+/* =========================================================
+   TFM RESPONSIVE REPAIR — global layout safety net
+   Applied after legacy styles to override conflicting rules.
+========================================================= */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body { min-width: 0; }
+*, *::before, *::after { min-width: 0; }
+img, video, iframe, svg, canvas { max-width: 100%; }
+.wrap, .container, .content, .section-inner {
+  width: min(var(--wrap, 1200px), calc(100% - 40px));
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Undo the old forced two-column/no-wrap admission layout. */
+.tfm-info-section .wrap {
+  width: min(1200px, calc(100% - 40px)) !important;
+  max-width: 100% !important;
+}
+.tfm-info-section .tfm-info-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  gap: 24px !important;
+}
+.tfm-info-section .tfm-info-card {
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Common content grids must be allowed to shrink. */
+.dept-grid, .about, .stats__bar, .svc-grid, .news-grid,
+.mosaic, .footer__grid, .tfm-advantages-grid,
+.programs-grid, .program-grid, .cards-grid, .gallery-grid,
+.student-hub__grid, .hub-grid, .leadership-grid {
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+section, main, article, aside, header, footer, nav,
+[class*="__in"], [class*="-grid"], [class*="-card"] {
+  min-width: 0;
+  max-width: 100%;
+}
+pre, code { max-width: 100%; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .wrap, .container, .content, .section-inner {
+    width: calc(100% - 32px);
+  }
+  .dept-grid, .about { grid-template-columns: minmax(0, 1fr); }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tfm-info-section .tfm-info-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    flex-wrap: nowrap !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    gap: 18px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
+  .programs-page { padding: 48px 16px 64px; }
+}
 
+@media (max-width: 600px) {
+  html { scroll-padding-top: 82px; }
+  body { font-size: 15px; }
+  .wrap, .container, .content, .section-inner {
+    width: calc(100% - 28px);
+  }
+  .sec { padding: 42px 0; }
+  .dept-grid, .about, .stats__bar, .svc-grid, .news-grid,
+  .mosaic, .footer__grid, .tfm-advantages-grid,
+  .programs-grid, .program-grid, .cards-grid, .gallery-grid,
+  .student-hub__grid, .hub-grid, .leadership-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .tfm-info-section .tfm-info-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
   .tfm-info-section .tfm-info-card {
-    flex: 0 1 auto !important;
     width: 100% !important;
+  }
+  .svc--hot { grid-column: auto !important; }
+  .site-header .navbar__in,
+  .site-header.is-stuck .navbar__in,
+  .site-header.is-scrolled .navbar__in,
+  .site-header.scrolled .navbar__in,
+  .site-header.sticky .navbar__in {
+    width: calc(100% - 24px) !important;
+    min-height: 68px !important;
+    gap: 8px;
+  }
+  .site-header .brand img,
+  .site-header.is-stuck .brand img,
+  .site-header.is-scrolled .brand img,
+  .site-header.scrolled .brand img,
+  .site-header.sticky .brand img { height: 48px !important; max-width: 58vw; object-fit: contain; }
+  .menu { max-width: 100vw; }
+  .programs-page { padding: 36px 12px 48px; }
+  .programs-page .wrap { width: 100%; }
+  .btn { max-width: 100%; white-space: normal; }
+  .topbar__in, .navbar__in { max-width: 100%; }
+  .table-wrap, .table-responsive, .overflow-table { max-width: 100%; overflow-x: auto; }
+  [style*="width: 360px"], [style*="width:360px"],
+  [style*="width: 330px"], [style*="width:330px"] {
+    width: min(100%, 360px) !important;
     max-width: 100% !important;
-    min-width: 0 !important;
   }
+}
 
-  html, body {
-    max-width: 100%;
-    overflow-x: clip;
-  }
-
-  img, video, iframe, table {
-    max-width: 100%;
-  }
+@media (max-width: 380px) {
+  .wrap, .container, .content, .section-inner { width: calc(100% - 22px); }
+  .site-header .brand img { max-width: 52vw; }
+  .topbar { font-size: 12px; }
 }
