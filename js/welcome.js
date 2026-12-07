@@ -200,9 +200,6 @@
 
     window.setTimeout(() => screen.remove(), 900);
 
-    try {
-      sessionStorage.setItem("tfmWelcomeSeen", "1");
-    } catch (_) {}
   }
 
   // Play the same prerecorded Egyptian female voice on every device.
@@ -367,8 +364,5 @@
         ? COPY[selectedLang].note
         : COPY[selectedLang].muted;
   });
-
-  // Always show the welcome screen on a fresh page load.
-  // It closes only after the visitor chooses to enter or skip.
 
 })();
