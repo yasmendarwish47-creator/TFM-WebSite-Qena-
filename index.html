@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معاهد TFM قنا | علوم مالية وإدارية – سياحة وفنادق</title>
+  <meta name="description" content="الموقع الرسمي لمعاهد TFM بقنا: المعهد التكنولوجي العالي للعلوم المالية والإدارية والمعهد التكنولوجي للسياحة والفنادق.">
+  <link rel="icon" href="assets/images/logo-tfm.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <link rel="stylesheet" href="css/multilingual.css">
+</head>
+
+<body>
+
+  <!-- TFM Multilingual Welcome Experience -->
+  <section class="tfm-welcome notranslate" id="tfmWelcome" aria-label="TFM welcome screen" translate="no">
+    <div class="tfm-welcome__backdrop"></div>
+    <div class="tfm-welcome__content">
+      <div class="tfm-welcome__logo-wrap">
+        <img class="tfm-welcome__logo" src="assets/images/logo-main.jpg" alt="TFM Institutes Qena logo">
+      </div>
+
+      <div class="tfm-welcome__language-title" id="tfmWelcomeLanguageTitle">
+        <span class="tfm-welcome__globe" aria-hidden="true">🌐</span>
+        <span>Choose your language</span>
+      </div>
+
+      <div class="tfm-welcome__languages" role="group" aria-label="Choose language">
+
+        <button class="tfm-welcome__language is-selected"
+                type="button"
+                data-welcome-lang="ar"
+                aria-pressed="true">
+          <img class="tfm-welcome__flag" src="assets/flags/EG.jpeg" alt="Egypt flag">
+          <span>العربية</span>
+        </button>
+
+        <button class="tfm-welcome__language"
+                type="button"
+                data-welcome-lang="en"
+                aria-pressed="false">
+          <img class="tfm-welcome__flag" src="assets/flags/GB.jpeg" alt="United Kingdom flag">
+          <span>English</span>
+        </button>
+
+        <button class="tfm-welcome__language"
+                type="button"
+                data-welcome-lang="ru"
+                aria-pressed="false">
+          <img class="tfm-welcome__flag" src="assets/flags/RU.jpeg" alt="Russia flag">
+          <span>Русский</span>
+        </button>
+
+      </div>
+
+      <p class="tfm-welcome__eyebrow" id="tfmWelcomeEyebrow">أهلاً بكم في</p>
+      <h1 id="tfmWelcomeHeading">معاهد <span>TFM</span> قنا</h1>
+      <div class="tfm-welcome__line"></div>
+      <p class="tfm-welcome__tagline" id="tfmWelcomeTagline">بوابتكم نحو المعرفة والتميز</p>
+      <p class="tfm-welcome__description" id="tfmWelcomeDescription">حيث يبدأ الطموح… ويُصنع المستقبل</p>
+
+      <div class="tfm-welcome__actions">
+        <button class="tfm-welcome__enter" id="tfmWelcomeEnter" type="button">
+          <span id="tfmWelcomeEnterText">ابدأ رحلتك</span><span aria-hidden="true">←</span>
+        </button>
+        <button class="tfm-welcome__skip" id="tfmWelcomeSkip" type="button">تخطي المقدمة</button>
+      </div>
+
+      <p class="tfm-welcome__sound-note" id="tfmWelcomeNote">اضغطي «ابدأ رحلتك» لسماع الترحيب والدخول إلى الموقع</p>
+
+      <button class="tfm-welcome__mute" id="tfmWelcomeMute" type="button" aria-pressed="false">
+        <span aria-hidden="true">🔊</span>
+        <span id="tfmWelcomeMuteText">الصوت مفعّل</span>
+      </button>
+    </div>
+
+    <span class="tfm-welcome__corner tfm-welcome__corner--one"></span>
+    <span class="tfm-welcome__corner tfm-welcome__corner--two"></span>
+  </section>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="assets/images/logo-main.jpg" alt="">
+  </div>
+
+  <a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+  <!-- HEADER -->
+  <header class="site-header" id="header">
+
+    <div class="topbar">
+      <div class="wrap topbar__in">
+
+        <p class="topbar__slogan">
+          معاهد TFM قنا – خطوة نحو مستقبل أفضل
+        </p>
+
+        <div class="topbar__tools">
+
+          <a href="#contact" class="contact-top-link">تواصل معنا</a>
+          <a href="#eservices">نتيجة الامتحانات</a>
+
+          <!-- SOCIAL ICONS -->
+          <span class="social">
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1KgYQsszBu/"
+               aria-label="فيسبوك"
+               target="_blank"
+               rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 8V6.5c0-.7.2-1 1.1-1H17V2h-2.6C11.5 2 10 3.7 10 6.2V8H7.5v3.5H10V22h4V11.5h2.7L17 8z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/tfm.qena?gwpx=MTh4aTZqdGxmZHlmYg=="
+               aria-label="إنستجرام معاهد TFM قنا"
+               target="_blank"
+               rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.2 6a1 1 0 110 2 1 1 0 010-2z"/>
+              </svg>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/201132318731"
+               aria-label="واتساب"
+               target="_blank"
+               rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 3.5A11.8 11.8 0 003.2 19.6L2 22l2.5-.7A11.8 11.8 0 1020.5 3.5zM12 20a9.8 9.8 0 01-5-1.4l-.4-.2-2.6.7.7-2.5-.3-.4A9.8 9.8 0 1112 20zm5.4-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.5-.4z"/>
+              </svg>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@tfmqena?_r=1&_t=ZS-9BkvhRNhscE"
+               aria-label="تيك توك معاهد TFM قنا"
+               target="_blank"
+               rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.6 7.2a5.8 5.8 0 01-3.5-1.2v8.1a6.1 6.1 0 11-6.1-6.1c.4 0 .8 0 1.2.1v3.2a3 3 0 10 1.9 2.8V2h3.1a5.8 5.8 0 003.4 3.4v1.8z"/>
+              </svg>
+            </a>
+
+          </span>
+          <!-- END SOCIAL ICONS -->
+
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="wrap navbar__in">
+
+        <a class="brand" href="index.html" aria-label="معاهد TFM قنا – الرئيسية">
+          <img src="assets/images/logo-main.jpg" alt="شعار معاهد TFM قنا">
+        </a>
+
+        <button class="burger" id="burger" type="button"
+                aria-label="القائمة"
+                aria-expanded="false"
+                aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="menu" id="menu" aria-label="القائمة الرئيسية">
+
+          <ul>
+
+            <li>
+              <a class="active" href="index.html">الرئيسية</a>
+            </li>
+
+            <li class="has-sub">
+              <button type="button" aria-expanded="false">عن المعهد</button>
+              <ul class="sub">
+                <li><a href="about.html#overview">نبذة عن المعهد</a></li>
+                <li><a href="about.html#vision">الرؤية والرسالة</a></li>
+                <li><a href="about.html#goals">الأهداف</a></li>
+                <li><a href="about.html#director">كلمة الإدارة</a></li>
+                <li><a href="about.html#structure">الهيكل التنظيمي</a></li>
+              </ul>
+            </li>
+
+            <li class="has-sub">
+              <button type="button" aria-expanded="false">التخصصات</button>
+              <ul class="sub">
+                <li><a href="departments.html#finance">العلوم المالية والإدارية</a></li>
+                <li><a href="departments.html#tourism">السياحة والفنادق</a></li>
+              </ul>
+            </li>
+
+            <li class="has-sub">
+              <button type="button" aria-expanded="false">القبول والتسجيل</button>
+              <ul class="sub">
+                <li><a href="admissions.html#qualifications">شروط القبول</a></li>
+                <li><a href="admissions.html#required-documents">الأوراق المطلوبة</a></li>
+              </ul>
+            </li>
+
+            <li class="has-sub">
+              <button type="button" aria-expanded="false">الحياة الطلابية</button>
+              <ul class="sub">
+                <li><a href="student-life.html#activities">الأنشطة الطلابية</a></li>
+                <li><a href="student-life.html#training">التدريب العملي</a></li>
+                <li><a href="student-life.html#events">الفعاليات</a></li>
+              </ul>
+            </li>
+
+            <li>
+              <a href="news.html">الأخبار</a>
+            </li>
+
+            <li class="has-sub">
+              <button type="button" aria-expanded="false">الخدمات الإلكترونية</button>
+              <ul class="sub">
+                <li><a href="#" data-service="portal">بوابة الطالب</a></li>
+                <li><a href="#" data-service="results">نتيجة الامتحانات</a></li>
+                <li><a href="#" data-service="lectures">جداول المحاضرات</a></li>
+                <li><a href="#" data-service="exams">جداول الامتحانات</a></li>
+                <li><a href="#" data-service="seat">رقم الجلوس</a></li>
+                <li><a href="#" data-service="committees">اللجان وأماكن الامتحان</a></li>
+                <li><a href="#" data-service="library">المكتبة الإلكترونية</a></li>
+              </ul>
+            </li>
+
+            <li>
+              <a href="#contact" class="nav-contact">تواصل معنا</a>
+            </li>
+
+          </ul>
+
+          <button class="search-btn" id="searchBtn" type="button" aria-label="بحث">
+            <svg viewBox="0 0 24 24">
+              <path d="M10.5 3a7.5 7.5 0 015.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1110.5 3zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/>
+            </svg>
+          </button>
+
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-label="شرائح رئيسية">
+
+      <div class="hero__slides">
+        <div class="slide is-on" style="background-image:url('assets/images/building.jpg')"></div>
+        <div class="slide" style="background-image:url('assets/images/facade.jpg')"></div>
+        <div class="slide" style="background-image:url('assets/images/courtyard.jpg')"></div>
+      </div>
+
+      <div class="hero__shade"></div>
+
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <h1>مستقبلك يبدأ من هنا</h1>
+          <p>تعليم متميز .. ومهارات تصنع المستقبل</p>
+
+          <div class="hero__cta">
+            <a class="btn btn--orange" href="#about">اكتشف معاهد TFM</a>
+            <a class="btn btn--line" href="admissions.html#registration">قدّم الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="arrow arrow--next" id="next" type="button" aria-label="الشريحة التالية">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <button class="arrow arrow--prev" id="prev" type="button" aria-label="الشريحة السابقة">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="dots" id="dots" role="tablist" aria-label="اختيار الشريحة"></div>
+      <div class="swoosh" aria-hidden="true"></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats wrap" aria-label="معاهد TFM بالأرقام">
+      <div class="stats__bar" id="stats"></div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section class="sec" id="departments">
+      <div class="wrap">
+
+        <header class="sec__head">
+          <h2>أقسامنا العلمية</h2>
+          <p>قسمان رئيسيان يُعدّان الطالب لسوق العمل في المجالين المالي والإداري، والسياحي والفندقي.</p>
+        </header>
+
+        <div class="dept-grid">
+
+          <article class="dept dept--finance">
+            <img class="dept__logo" src="assets/images/logo-finance.jpg"
+                 alt="شعار المعهد التكنولوجي العالي للعلوم المالية والإدارية بقنا"
+                 loading="lazy">
+
+            <div class="dept__body">
+              <h3>العلوم المالية والإدارية</h3>
+
+              <ul class="tags">
+                <li>إدارة الأعمال</li>
+                <li>المحاسبة والمراجعة</li>
+                <li>نظم المعلومات الإدارية</li>
+                <li>التسويق والبنوك</li>
+              </ul>
+
+              <a class="btn btn--orange btn--sm" href="departments.html#finance">
+                تعرّف على القسم
+              </a>
+            </div>
+          </article>
+
+          <article class="dept dept--tourism">
+            <img class="dept__logo" src="assets/images/logo-tourism.jpg"
+                 alt="شعار المعهد التكنولوجي للسياحة والفنادق بقنا"
+                 loading="lazy">
+
+            <div class="dept__body">
+              <h3>السياحة والفنادق</h3>
+
+              <ul class="tags">
+                <li>إدارة الفنادق والضيافة</li>
+                <li>الدراسات السياحية</li>
+                <li>التدريب العملي والميداني</li>
+              </ul>
+
+              <a class="btn btn--teal btn--sm" href="departments.html#tourism">
+                تعرّف على القسم
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec sec--tint" id="about">
+      <div class="wrap about">
+
+        <div class="about__photos">
+          <img class="about__main" src="assets/images/entrance.jpg"
+               alt="مدخل الطلاب بمبنى المعهد" loading="lazy">
+
+          <img class="about__sub" src="assets/images/reception.jpg"
+               alt="مكتب الاستقبال بالمعهد" loading="lazy">
+        </div>
+
+        <div class="about__text">
+          <h2>عن معاهد TFM قنا</h2>
+
+          <p data-editable="about-intro">
+            تضم معاهد TFM بقنا المعهد التكنولوجي العالي للعلوم المالية والإدارية،
+            والمعهد التكنولوجي للسياحة والفنادق، في مبنى حديث بمساحات دراسية
+            وساحات مفتوحة للطلاب.
+          </p>
+
+          <p class="placeholder" data-editable="about-more">
+            [نص تعريفي رسمي عن المعهد – بانتظار اعتماده من الإدارة]
+          </p>
+
+          <div class="chips">
+            <a href="about.html#vision">الرؤية والرسالة</a>
+            <a href="about.html#goals">الأهداف</a>
+            <a href="about.html#director">كلمة الإدارة</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section class="sec" id="facilities">
+      <div class="wrap">
+
+        <header class="sec__head">
+          <h2>بيئة تعليمية متكاملة</h2>
+          <p>من داخل المعهد: قاعات، ساحات، ومساحات للطلاب.</p>
+        </header>
+
+        <div class="mosaic">
+          <figure class="m1">
+            <img src="assets/images/hall.jpg" alt="قاعة المحاضرات الكبرى" loading="lazy">
+            <figcaption>قاعة المحاضرات</figcaption>
+          </figure>
+
+          <figure class="m2">
+            <img src="assets/images/classroom.jpg" alt="قاعة دراسية" loading="lazy">
+            <figcaption>القاعات الدراسية</figcaption>
+          </figure>
+
+          <figure class="m3">
+            <img src="assets/images/courtyard.jpg" alt="الساحة الخارجية والمظلات" loading="lazy">
+            <figcaption>الساحة الخارجية</figcaption>
+          </figure>
+
+          <figure class="m4">
+            <img src="assets/images/yard-turf.jpg" alt="الملعب والمبنى" loading="lazy">
+            <figcaption>الملعب</figcaption>
+          </figure>
+
+          <figure class="m5">
+            <img src="assets/images/garden.jpg" alt="الساحة والنباتات" loading="lazy">
+            <figcaption>الساحات المفتوحة</figcaption>
+          </figure>
+        </div>
+
+        <p class="center">
+          <a class="btn btn--navy" href="gallery.html">شاهد معرض الصور</a>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- STUDENT LIFE -->
+    <section class="sec student-life-home" id="student-life">
+      <div class="wrap">
+
+        <header class="sec__head">
+          <span class="eyebrow"></span>
+          <h2>الحياة الطلابية في TFM</h2>
+          <p>التجربة التعليمية لا تتوقف عند المحاضرات؛ اكتشف لقطات من الأنشطة والمساحات والتجارب اليومية داخل المعهد.</p>
+        </header>
+
+        <div class="life-home-grid">
+
+          <a class="life-feature" href="student-life.html#activities">
+            <img src="images/20.jpeg" alt="مجموعة من الطلاب في الملعب" loading="lazy">
+            <span><b>الأنشطة والتجمعات</b><small>مساحة للتواصل والعمل الجماعي</small></span>
+          </a>
+
+          <a class="life-tile" href="student-life.html#training">
+            <img src="images/12.jpeg" alt="طلاب داخل قاعة تدريب" loading="lazy">
+            <span>التعلم والتدريب</span>
+          </a>
+
+          <a class="life-tile" href="student-life.html#campus">
+            <img src="images/courtyard.jpg" alt="الساحة الخارجية بالمعهد" loading="lazy">
+            <span>مساحات الحرم</span>
+          </a>
+
+        </div>
+
+        <p class="center">
+          <a class="btn btn--navy" href="student-life.html">اكتشف الحياة الطلابية</a>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- STUDENT & EXAM SERVICES -->
+    <section class="student-hub" id="eservices">
+      <div class="wrap">
+
+        <header class="sec__head sec__head--light student-hub__heading">
+          <span class="student-hub__eyebrow"></span>
+          <h2>بوابتك لكل الخدمات الإلكترونية</h2>
+          <p>اختار القسم المناسب للوصول السريع إلى خدماتك الأكاديمية والامتحانية.</p>
+        </header>
+
+        <div class="student-hub__grid" id="services"></div>
+
+      </div>
+    </section>
+
+    <!-- LATEST NEWS -->
+    <section class="sec tfm-news-section" id="news">
+      <div class="wrap">
+
+        <header class="sec__head">
+          <span class="tfm-news-subtitle"></span>
+          <h2>أحدث الأخبار والفعاليات</h2>
+          <p>تابعوا أحدث أخبار وفعاليات وإنجازات معاهد TFM بقنا</p>
+        </header>
+
+        <div class="news-grid news-grid--updated tfm-home-news">
+
+          <!-- NEWS 1: Photoshoot -->
+          <a class="news-card" href="news.html#photoshoot">
+
+            <div class="news-card__image">
+              <img src="images/سيشن.jpeg"
+                   alt="يوم التصوير بمعاهد TFM قنا"
+                   loading="lazy">
+
+              <span class="news-badge">فعالية قادمة</span>
+            </div>
+
+            <div class="news__body">
+              <p class="news__meta">فعاليات المعهد</p>
+
+              <h3>استعدوا ليوم تصوير مميز!</h3>
+
+              <p>
+                الأحد موعدنا مع يوم مليان صور وذكريات جميلة
+                في معاهد TFM قنا.
+              </p>
+
+              <span class="news-read">
+                اقرأ التفاصيل <span>←</span>
+              </span>
+            </div>
+
+          </a>
+
+          <!-- NEWS 2: Midterm Results -->
+          <a class="news-card" href="news.html#results">
+
+            <div class="news-card__image">
+              <img src="images/ميدتيرم.jpeg"
+                   alt="نتائج الميدتيرم"
+                   loading="lazy">
+
+              <span class="news-badge news-badge--teal">
+                إعلان مهم
+              </span>
+            </div>
+
+            <div class="news__body">
+              <p class="news__meta">شؤون الطلاب</p>
+
+              <h3>نتائج الميدتيرم ظهرت الآن</h3>
+
+              <p>
+                طلابنا الأعزاء، نتائج الميدتيرم أصبحت متاحة.
+                ادخلوا على المنصة لمراجعة نتائجكم.
+              </p>
+
+              <span class="news-read">
+                اقرأ التفاصيل <span>←</span>
+              </span>
+            </div>
+
+          </a>
+
+          <!-- NEWS 3: Cooperation Protocol -->
+          <a class="news-card" href="news.html#protocol">
+
+            <div class="news-card__image">
+              <img src="images/اتفاقيه.jpeg"
+                   alt="بروتوكول التعاون مع فندق ذا تيمبل"
+                   loading="lazy">
+
+              <span class="news-badge news-badge--navy">
+                شراكة جديدة
+              </span>
+            </div>
+
+            <div class="news__body">
+              <p class="news__meta">تدريب وتأهيل وتوظيف</p>
+
+              <h3>بروتوكول تعاون مع فندق ذا تيمبل بالأقصر</h3>
+
+              <p>
+                خطوة جديدة لدعم التدريب العملي وتأهيل الطلاب
+                لسوق العمل.
+              </p>
+
+              <span class="news-read">
+                اقرأ التفاصيل <span>←</span>
+              </span>
+            </div>
+
+          </a>
+
+        </div>
+
+        <div class="tfm-news-footer">
+          <a class="btn btn--navy" href="news.html">
+            عرض جميع الأخبار ←
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap cta__in">
+        <h2>باب التقديم مفتوح لدفعتك القادمة</h2>
+        <a class="btn btn--orange" href="admissions.html#registration">ابدأ التقديم الإلكتروني</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+
+    <div class="wrap footer__grid">
+
+      <div>
+        <span class="footer__logo">
+          <img src="assets/images/logo-main.jpg" alt="شعار معاهد TFM قنا">
+        </span>
+
+        <p>معاهد TFM بقنا: علوم مالية وإدارية، سياحة وفنادق.</p>
+      </div>
+
+      <nav aria-label="روابط سريعة">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="about.html">عن المعهد</a></li>
+          <li><a href="admissions.html">القبول والتسجيل</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="gallery.html">معرض الصور</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="الأقسام">
+        <h3>الأقسام</h3>
+        <ul>
+          <li><a href="departments.html#finance">العلوم المالية والإدارية</a></li>
+          <li><a href="departments.html#tourism">السياحة والفنادق</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <div class="footer-contact">
+          <h3>تواصل معنا</h3>
+
+          <ul class="contact">
+
+            <li>
+              <span>📞</span>
+              <a href="tel:01132318731" dir="ltr">01132318731</a>
+            </li>
+
+            <li>
+              <span>📞</span>
+              <a href="tel:01132318734" dir="ltr">01132318734</a>
+            </li>
+
+            <li>
+              <span>💬</span>
+              <a href="https://wa.me/201132318731" target="_blank" rel="noopener">
+                تواصل معنا عبر واتساب
+              </a>
+            </li>
+
+            <li class="footer-address">
+              <span>📍</span>
+              <p>
+                مدينة غرب قنا – على الطريق الغربي مباشرة عند مدخل قنا،
+                بعد كومباوند جاردينز ساويرس.
+              </p>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer__bar">
+      <div class="wrap footer__bar-in">
+        <span>© <span id="year"></span> معاهد TFM قنا. جميع الحقوق محفوظة.</span>
+
+        <span>
+          <a href="privacy.html">سياسة الخصوصية</a> ·
+          <a href="terms.html">الشروط والأحكام</a>
+        </span>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Floating Chat Icon -->
+  <a href="chat.html" class="floating-chat" aria-label="افتح مساعد TFM" title="مساعد TFM">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+      8.5 8.5 0 0 1-7.6 4.7
+      8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+      a8.4 8.4 0 0 1-.9-3.8
+      8.5 8.5 0 0 1 4.7-7.6
+      8.4 8.4 0 0 1 3.8-.9h.5
+      a8.5 8.5 0 0 1 8 8v.5z"/>
+      <path d="M8 11h.01M12 11h.01M16 11h.01"/>
+    </svg>
+  </a>
+
+  <button class="totop" id="toTop" type="button" aria-label="العودة للأعلى">
+    <svg viewBox="0 0 24 24">
+      <path d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- SCRIPTS -->
+  <script src="js/welcome.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+
+  <script src="js/multilingual.js" defer></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+  <!-- Homepage News Styling -->
+  <style>
+    .tfm-news-section .sec__head {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .tfm-news-subtitle {
+      display: inline-block;
+      color: var(--color-primary, #b89555);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .tfm-news-section .sec__head h2 {
+      margin-bottom: 10px;
+    }
+
+    .tfm-news-section .sec__head p {
+      color: #777;
+      margin-top: 8px;
+    }
+
+    .tfm-news-footer {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .tfm-news-footer .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .tfm-home-news .news-card {
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+      text-decoration: none;
+    }
+
+    .tfm-home-news .news-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tfm-home-news .news-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+  </style>
+
+</body>
+</html>

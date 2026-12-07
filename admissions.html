@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شروط القبول والأوراق المطلوبة | معاهد TFM قنا</title>
+  <meta name="description" content="تعرف على شروط القبول والمؤهلات الدراسية والأوراق المطلوبة للطلاب المرشحين بمعاهد TFM قنا.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0b2d50;
+      --blue: #164c72;
+      --orange: #ff7900;
+      --teal: #008c95;
+      --bg: #f5f7fb;
+      --text: #26384b;
+      --muted: #718096;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+    .header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(11,45,80,.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      min-height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .back-link {
+      background: var(--navy);
+      color: white;
+      padding: 9px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .back-link:hover {
+      background: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 85px 20px 110px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,121,0,.18), transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(0,140,149,.25), transparent 25%),
+        linear-gradient(125deg, #092541, #164c72);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+    }
+
+    .hero::before {
+      width: 300px;
+      height: 300px;
+      left: -100px;
+      top: -150px;
+    }
+
+    .hero::after {
+      width: 230px;
+      height: 230px;
+      right: -70px;
+      bottom: -130px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 20px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 30px;
+      color: #ffc28e;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(29px, 5vw, 48px);
+      font-weight: 900;
+      margin: 18px 0 10px;
+    }
+
+    .hero h1 span {
+      color: #ff9a42;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #dce8f3;
+      font-size: 15px;
+    }
+
+    .hero-line {
+      width: 75px;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 10px;
+      margin: 25px auto 0;
+    }
+
+    /* MAIN */
+    .main {
+      position: relative;
+      z-index: 2;
+      margin-top: -38px;
+      padding-bottom: 70px;
+    }
+
+    .welcome-card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(11,45,80,.08);
+      margin-bottom: 45px;
+    }
+
+    .welcome-card h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 5px;
+    }
+
+    .welcome-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-heading {
+      margin-bottom: 22px;
+    }
+
+    .section-heading span {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      margin-top: 3px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    /* QUALIFICATION CARDS */
+    .qualification-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .qualification-card {
+      position: relative;
+      background: white;
+      border: 1px solid #e8edf3;
+      border-radius: 18px;
+      padding: 23px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: .3s;
+      overflow: hidden;
+    }
+
+    .qualification-card::after {
+      content: "";
+      position: absolute;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: rgba(255,121,0,.045);
+      left: -25px;
+      bottom: -30px;
+    }
+
+    .qualification-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,121,0,.5);
+      box-shadow: 0 12px 28px rgba(11,45,80,.08);
+    }
+
+    .qualification-number {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #fff1e5;
+      color: var(--orange);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .qualification-card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .qualification-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* IMPORTANT NOTE */
+    .important-note {
+      margin-top: 25px;
+      padding: 20px 23px;
+      border-radius: 15px;
+      background: #fff5e9;
+      border-right: 5px solid var(--orange);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .important-note .note-icon {
+      font-size: 25px;
+    }
+
+    .important-note h3 {
+      color: #9b571d;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .important-note p {
+      color: #795b40;
+      font-size: 13px;
+    }
+
+    /* CONDITIONS */
+    .conditions-section {
+      margin-top: 65px;
+    }
+
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .condition-card {
+      background: white;
+      padding: 23px;
+      border-radius: 17px;
+      border: 1px solid #e9eef4;
+      transition: .3s;
+    }
+
+    .condition-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(11,45,80,.07);
+    }
+
+    .condition-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #e8f6f6;
+      font-size: 23px;
+      margin-bottom: 13px;
+    }
+
+    .condition-card h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .condition-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* TESTS */
+    .tests-section {
+      margin-top: 60px;
+    }
+
+    .tests-box {
+      background: linear-gradient(120deg, #0b2d50, #164c72);
+      color: white;
+      padding: 30px;
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tests-box h2 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .tests-box > p {
+      color: #d6e4ef;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .test-item {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 17px;
+    }
+
+    .test-item strong {
+      display: block;
+      color: #ffb36d;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .test-item span {
+      color: #e0eaf2;
+      font-size: 12px;
+    }
+
+    /* REGISTRATION */
+    .steps-section {
+      margin-top: 60px;
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #e8edf3;
+      padding: 17px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: white;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* REQUIRED DOCUMENTS */
+    .documents-section {
+      margin-top: 65px;
+      scroll-margin-top: 100px;
+    }
+
+    .documents-banner {
+      background: linear-gradient(125deg, #0b2d50, #164c72);
+      color: white;
+      padding: 30px;
+      border-radius: 22px;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .documents-banner::after {
+      content: "✦";
+      position: absolute;
+      left: 25px;
+      top: -35px;
+      font-size: 130px;
+      color: rgba(255,255,255,.07);
+    }
+
+    .documents-banner span {
+      color: #ffad68;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .documents-banner h2 {
+      font-size: clamp(23px, 4vw, 32px);
+      margin: 8px 0;
+      font-weight: 900;
+    }
+
+    .documents-banner p {
+      color: #dce8f3;
+      font-size: 14px;
+      max-width: 700px;
+    }
+
+    .institute-codes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .institute-code {
+      background: white;
+      border: 1px solid #e8edf3;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 5px 18px rgba(11,45,80,.04);
+      transition: .3s;
+    }
+
+    .institute-code:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .code-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #fff1e5;
+      font-size: 23px;
+    }
+
+    .institute-code h3 {
+      color: var(--navy);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .institute-code strong {
+      display: inline-block;
+      color: var(--orange);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .documents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .document-card {
+      background: white;
+      border: 1px solid #e8edf3;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: .3s;
+    }
+
+    .document-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+      box-shadow: 0 10px 25px rgba(11,45,80,.07);
+    }
+
+    .document-number {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      display: grid;
+      place-items: center;
+      background: #eaf4f7;
+      color: var(--navy);
+      border-radius: 12px;
+      font-weight: 900;
+    }
+
+    .document-card p {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .documents-note {
+      margin-top: 22px;
+      background: #fff5e9;
+      border-right: 5px solid var(--orange);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .documents-note h3 {
+      color: #9b571d;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .documents-note ul {
+      padding-right: 20px;
+      color: #795b40;
+      font-size: 13px;
+    }
+
+    .documents-note li {
+      margin: 5px 0;
+    }
+
+    .documents-label {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: #e8f6f6;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 55px;
+      padding: 35px 25px;
+      text-align: center;
+      background: #e9f5f5;
+      border: 1px solid #d6ebeb;
+      border-radius: 20px;
+    }
+
+    .cta h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 25px;
+      background: var(--teal);
+      color: white;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .cta a:hover {
+      background: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #081f37;
+      color: #dce6ef;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    .footer span {
+      color: #ff9a42;
+      font-weight: 800;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .conditions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        min-height: 65px;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+
+      .back-link {
+        padding: 7px 13px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 65px 15px 85px;
+      }
+
+      .hero p {
+        font-size: 13px;
+      }
+
+      .qualification-grid,
+      .conditions-grid,
+      .tests-grid,
+      .institute-codes,
+      .documents-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .qualification-card {
+        padding: 18px;
+      }
+
+      .welcome-card {
+        padding: 20px 15px;
+      }
+
+      .tests-box {
+        padding: 23px 17px;
+      }
+
+      .documents-banner {
+        padding: 23px 18px;
+      }
+
+      .section-heading h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/multilingual.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">TFM <span>قنا</span></a>
+      <a href="index.html" class="back-link">← العودة للرئيسية</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">ADMISSION & REGISTRATION</span>
+      <h1>ابدأ مستقبلك مع <span>TFM</span></h1>
+      <p>
+        تعرّف على المؤهلات الدراسية المقبولة وشروط الالتحاق
+        بمعاهد TFM قنا، واكتشف خطوات بداية رحلتك التعليمية.
+      </p>
+      <div class="hero-line"></div>
+    </div>
+  </section>
+
+  <main class="container main">
+
+    <!-- WELCOME -->
+    <div class="welcome-card">
+      <h2>طريقك إلى مستقبلك يبدأ من هنا 🎓</h2>
+      <p>
+        نوضح لك في هذه الصفحة المؤهلات الدراسية المقبولة
+        وأهم الشروط والإجراءات المنظمة للالتحاق بالمعهد.
+      </p>
+    </div>
+
+    <!-- QUALIFICATIONS -->
+    <section id="qualifications">
+      <div class="section-heading">
+        <span>WHO CAN APPLY?</span>
+        <h2>المؤهلات الدراسية المقبولة</h2>
+        <p>يمكن التقدم للالتحاق بالمعهد للحاصلين على المؤهلات التالية:</p>
+      </div>
+
+      <div class="qualification-grid">
+
+        <article class="qualification-card">
+          <div class="qualification-number">01</div>
+          <div>
+            <h3>الثانوية العامة</h3>
+            <p>بشعبتيها الأدبية والعلمية، وما يعادلها من الشهادات العربية والأجنبية.</p>
+          </div>
+        </article>
+
+        <article class="qualification-card">
+          <div class="qualification-number">02</div>
+          <div>
+            <h3>الثانوية التجارية والزراعية</h3>
+            <p>نظام 3 سنوات أو 5 سنوات، وفقًا للتخصصات والقواعد المعتمدة.</p>
+          </div>
+        </article>
+
+        <article class="qualification-card">
+          <div class="qualification-number">03</div>
+          <div>
+            <h3>دبلوم المعاهد الفنية التجارية</h3>
+            <p>وفقًا للتخصصات الواردة باللائحة، عدا شعبة القانون.</p>
+          </div>
+        </article>
+
+        <article class="qualification-card">
+          <div class="qualification-number">04</div>
+          <div>
+            <h3>دبلوم المعاهد الفنية الفندقية</h3>
+            <p>يكون القبول من المستوى الثاني وفقًا للقواعد المنظمة.</p>
+          </div>
+        </article>
+
+        <article class="qualification-card">
+          <div class="qualification-number">05</div>
+          <div>
+            <h3>دبلوم الثانوية الفندقية البحرية</h3>
+            <p>نظام 5 سنوات.</p>
+          </div>
+        </article>
+
+        <article class="qualification-card">
+          <div class="qualification-number">06</div>
+          <div>
+            <h3>مدارس السياحة والفنادق</h3>
+            <p>الثانوية الفنية للسياحة والفنادق نظام 3 سنوات.</p>
+          </div>
+        </article>
+
+        <article class="qualification-card">
+          <div class="qualification-number">07</div>
+          <div>
+            <h3>الدبلومات الفنية السياحية والفندقية</h3>
+            <p>تخصص سياحة أو فنادق أو إرشاد، نظام 5 سنوات، ويكون القبول بالمستوى الثاني حسب التخصص.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="important-note">
+        <div class="note-icon">📌</div>
+        <div>
+          <h3>معلومة مهمة للمتقدمين</h3>
+          <p>
+            يحدد مكتب التنسيق الحد الأدنى للنسبة المئوية للقبول سنويًا،
+            وفقًا لقواعد التنسيق المعتمدة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONDITIONS -->
+    <section class="conditions-section" id="conditions">
+      <div class="section-heading">
+        <span>ADMISSION CONDITIONS</span>
+        <h2>شروط القبول العامة</h2>
+        <p>يشترط للالتحاق بالمعهد استيفاء الضوابط التالية وفقًا للائحة والقواعد المنظمة:</p>
+      </div>
+
+      <div class="conditions-grid">
+
+        <article class="condition-card">
+          <div class="condition-icon">📚</div>
+          <h3>المؤهل الدراسي</h3>
+          <p>الحصول على أحد المؤهلات الدراسية المقبولة وفقًا للائحة.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon">📊</div>
+          <h3>الحد الأدنى للقبول</h3>
+          <p>استيفاء الحد الأدنى للمجموع الذي يحدده مكتب التنسيق سنويًا.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon">🩺</div>
+          <h3>اللياقة الصحية</h3>
+          <p>استيفاء متطلبات اللياقة الصحية وفقًا للقواعد المعتمدة.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon">🤝</div>
+          <h3>حسن السيرة والسمعة</h3>
+          <p>أن يكون الطالب محمود السيرة وحسن السمعة.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon">🎯</div>
+          <h3>التفرغ للدراسة</h3>
+          <p>الالتزام بمتطلبات الدراسة بالمعهد وفقًا للائحة.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon">💳</div>
+          <h3>سداد المصروفات</h3>
+          <p>الالتزام بسداد المصروفات الدراسية المقررة وفقًا للقواعد المنظمة.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- APTITUDE TESTS -->
+    <section class="tests-section" id="tests">
+      <div class="tests-box">
+        <h2>اختبارات القدرات والملاءمة ✨</h2>
+        <p>
+          قد تتطلب إجراءات القبول اختبارات أو مقابلات لتقييم مدى ملاءمة
+          الطالب للدراسة في المجال السياحي والفندقي، وفقًا لما تقرره الجهات المختصة.
+        </p>
+
+        <div class="tests-grid">
+          <div class="test-item">
+            <strong>المظهر واللياقة الشخصية</strong>
+            <span>المظهر العام واللياقة الشخصية المناسبة لطبيعة المجال.</span>
+          </div>
+
+          <div class="test-item">
+            <strong>مهارات التواصل واللغة</strong>
+            <span>القدرة على التواصل والمهارات اللغوية.</span>
+          </div>
+
+          <div class="test-item">
+            <strong>السمات الشخصية</strong>
+            <span>توافر السمات الشخصية المناسبة للعمل في المجال السياحي.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION -->
+    <section class="steps-section" id="registration">
+      <div class="section-heading">
+        <span>REGISTRATION RULES</span>
+        <h2>متطلبات القيد بالمعهد</h2>
+        <p>بعد الترشيح للقبول، يلتزم الطالب باستكمال إجراءات القيد التالية:</p>
+      </div>
+
+      <div class="steps-list">
+
+        <div class="step">
+          <div class="step-number">01</div>
+          <p>تقديم المستندات والأوراق المطلوبة واستكمال إجراءات القيد.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <p>استخراج بطاقة الطالب الشخصية الخاصة بالمعهد.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <p>الالتزام بإثبات الحضور بالطريقة التي يحددها المعهد.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">04</div>
+          <p>الالتزام باللوائح الداخلية ومدونة السلوك الأكاديمي والمهني.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">05</div>
+          <p>عدم القيد في أكثر من معهد أو كلية في الوقت نفسه، وفقًا للقواعد المنظمة.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REQUIRED DOCUMENTS -->
+    <section class="documents-section" id="required-documents">
+
+      <div class="documents-banner">
+        <span>DOCUMENTS CHECKLIST</span>
+        <h2>الأوراق المطلوبة للطلاب المرشحين 📂</h2>
+        <p>
+          جهّز مستنداتك واستكمل إجراءات القيد بمعاهد TFM قنا.
+          إليك قائمة الأوراق المطلوبة للطلاب المرشحين من خلال مكتب التنسيق.
+        </p>
+      </div>
+
+      <!-- INSTITUTES -->
+      <div class="institute-codes">
+
+        <div class="institute-code">
+          <div class="code-icon">🏛️</div>
+          <div>
+            <h3>المعهد التكنولوجي العالي للعلوم المالية والإدارية بقنا</h3>
+            <strong>كود المعهد: 1309</strong>
+          </div>
+        </div>
+
+        <div class="institute-code">
+          <div class="code-icon">🏨</div>
+          <div>
+            <h3>المعهد التكنولوجي للسياحة والفنادق بقنا</h3>
+            <strong>كود المعهد: 1310</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <span>YOUR DOCUMENTS</span>
+        <h2>قائمة المستندات المطلوبة</h2>
+        <p>تأكد من تجهيز المستندات التالية قبل التوجه لاستكمال إجراءات القيد.</p>
+      </div>
+
+      <div class="documents-grid">
+
+        <div class="document-card">
+          <div class="document-number">01</div>
+          <p>أصل بطاقة الترشيح النهائية.</p>
+        </div>
+
+        <div class="document-card">
+          <div class="document-number">02</div>
+          <p>أصل شهادة المؤهل الدراسي.</p>
+        </div>
+
+        <div class="document-card">
+          <div class="document-number">03</div>
+          <p>أصل شهادة الميلاد المميكنة.</p>
+        </div>
+
+        <div class="document-card">
+          <div class="document-number">04</div>
+          <p>صورة بطاقة الرقم القومي للطالب.</p>
+        </div>
+
+        <div class="document-card">
+          <div class="document-number">05</div>
+          <p>صورة بطاقة الرقم القومي لولي الأمر.</p>
+        </div>
+
+        <div class="document-card">
+          <div class="document-number">06</div>
+          <p>عدد 6 صور شخصية حديثة مقاس 4×6.</p>
+        </div>
+
+        <div class="document-card">
+          <div class="document-number">07</div>
+          <p>للطلاب الذكور: نموذج 2 جند أساسي + نموذج 6 جند أو 7 جند.</p>
+        </div>
+
+      </div>
+
+      <!-- IMPORTANT NOTES -->
+      <div class="documents-note">
+        <h3>📌 تعليمات مهمة قبل تقديم الأوراق</h3>
+
+        <ul>
+          <li>يرجى إحضار أصول المستندات للاطلاع.</li>
+          <li>يجب كتابة اسم الطالب خلف الصور الشخصية.</li>
+          <li>هذه القائمة خاصة بالطلاب المرشحين من خلال مكتب التنسيق.</li>
+        </ul>
+
+        <span class="documents-label">
+          خاص بالطلاب المرشحين من مكتب التنسيق
+        </span>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>هل أنت مستعد تبدأ رحلتك؟</h2>
+      <p>انضم إلى معاهد TFM قنا وابدأ أولى خطواتك نحو مستقبلك.</p>
+      <a href="index.html">اكتشف المعهد ←</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© جميع الحقوق محفوظة <span>لمعاهد TFM قنا</span></p>
+  </footer>
+
+
+  <script src="js/multilingual.js" defer></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+</body>
+</html>

@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TFM Smart Assistant | مساعد معاهد TFM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   TFM SMART ASSISTANT
+   DESIGN SYSTEM
+================================= */
+
+:root {
+    --navy: #102D4F;
+    --navy-2: #183F65;
+    --orange: #C6A04A;
+    --teal: #087F83;
+    --gold: #C6A04A;
+
+    --white: #ffffff;
+    --bg: #F7F8FA;
+    --ink: #14263a;
+    --muted: #718096;
+    --line: #e8e5dc;
+
+    --shadow: 0 15px 45px rgba(11, 45, 80, .10);
+    --radius: 22px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    background: var(--navy);
+    color: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(11, 45, 80, .15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    padding: 3px;
+    background: white;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
+
+.brand h2 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #c7d9e8;
+    margin-top: 2px;
+    letter-spacing: 1px;
+}
+
+.back-link {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.back-link:hover {
+    background: white;
+    color: var(--navy);
+}
+
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.main-container {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 22px;
+
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome-section {
+    padding: 25px;
+}
+
+.welcome-label {
+    display: inline-block;
+    background: #F6F0E2;
+    color: #8A6925;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 15px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+}
+
+.robot-container {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.robot {
+    width: 220px;
+    height: 220px;
+    margin: auto;
+    filter: drop-shadow(0 15px 15px rgba(11,45,80,.12));
+    animation: floatRobot 3.5s ease-in-out infinite;
+}
+
+@keyframes floatRobot {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.welcome-section h1 {
+    color: var(--navy);
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.welcome-section > p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 15px;
+    max-width: 470px;
+}
+
+.welcome-highlight {
+    color: #A9822F;
+    font-weight: 800;
+}
+
+.features {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.feature {
+    background: white;
+    padding: 13px 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 4px 15px rgba(11,45,80,.04);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: #42566b;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateX(-5px);
+    border-color: #D8C18A;
+}
+
+.feature-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #F7F3E9;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+
+/* =================================
+   CHAT CARD
+================================= */
+
+.chat-card {
+    background: white;
+    border-radius: var(--radius);
+    min-height: 650px;
+    height: 650px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+    border: 1px solid #e9eff4;
+}
+
+
+/* =================================
+   CHAT HEADER
+================================= */
+
+.chat-top {
+    background: linear-gradient(120deg, var(--navy), var(--navy-2));
+    color: white;
+    padding: 20px 23px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-top::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    left: -45px;
+    top: -95px;
+}
+
+.chat-avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: 16px;
+    background: white;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+
+.chat-top h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.online {
+    font-size: 11px;
+    color: #b8f5dc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.online::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #35d399;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 4px rgba(53,211,153,.15);
+}
+
+
+/* =================================
+   CHAT MESSAGES
+================================= */
+
+.chat-messages {
+    flex: 1;
+    padding: 22px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(198,160,74,.045), transparent 30%),
+        #f8fafc;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd9e3;
+    border-radius: 10px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 13px 17px;
+    border-radius: 17px;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+    animation: messageAppear .3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bot-message {
+    background: white;
+    color: #334155;
+    align-self: flex-start;
+
+    border: 1px solid #e6edf2;
+    border-top-right-radius: 4px;
+
+    box-shadow: 0 3px 10px rgba(11,45,80,.035);
+}
+
+.user-message {
+    background: linear-gradient(135deg, var(--navy), #18527d);
+    color: white;
+    align-self: flex-end;
+
+    border-top-left-radius: 4px;
+    box-shadow: 0 4px 12px rgba(11,45,80,.12);
+}
+
+
+/* =================================
+   TYPING INDICATOR
+================================= */
+
+.typing {
+    color: var(--muted);
+    font-size: 11px;
+    padding: 7px 20px;
+    display: none;
+    background: #FAFAF8;
+}
+
+.typing-dots {
+    display: inline-flex;
+    gap: 4px;
+    margin-right: 5px;
+}
+
+.typing-dots span {
+    width: 5px;
+    height: 5px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: typingDot .8s infinite alternate;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes typingDot {
+    to {
+        opacity: .3;
+        transform: translateY(-3px);
+    }
+}
+
+
+/* =================================
+   QUICK QUESTIONS
+================================= */
+
+.quick-area {
+    padding: 15px 18px;
+    background: white;
+    border-top: 1px solid var(--line);
+}
+
+.quick-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 11px;
+}
+
+.quick-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.quick-btn {
+    background: #F7F3E9;
+    color: var(--navy);
+
+    border: 1px solid #E7D8B5;
+    padding: 8px 13px;
+
+    border-radius: 30px;
+    cursor: pointer;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: .25s;
+}
+
+.quick-btn:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   CHAT INPUT
+================================= */
+
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 15px 18px;
+    background: white;
+    border-top: 1px solid var(--line);
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px 18px;
+
+    background: #f7f9fb;
+    border: 1px solid #e3eaf0;
+    border-radius: 30px;
+
+    outline: none;
+    font-size: 13px;
+    color: var(--ink);
+
+    transition: .3s;
+}
+
+.chat-input-area input:focus {
+    background: white;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198,160,74,.14);
+}
+
+.chat-input-area input::placeholder {
+    color: #9aa8b5;
+}
+
+.send-btn {
+    min-width: 82px;
+
+    background: linear-gradient(135deg, #C6A04A, #A9822F);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 11px 18px;
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    transition: .3s;
+}
+
+.send-btn:hover {
+    background: #987329;
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   CHAT FOOTER
+================================= */
+
+.chat-footer {
+    text-align: center;
+    padding: 12px;
+
+    font-size: 11px;
+    color: var(--muted);
+
+    background: white;
+    border-top: 1px solid var(--line);
+}
+
+.chat-footer a {
+    color: #168c4a;
+    font-weight: 800;
+    margin-right: 4px;
+}
+
+.chat-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 950px) {
+
+    .main-container {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+        margin: 30px auto;
+        gap: 15px;
+    }
+
+    .welcome-section {
+        text-align: center;
+        padding: 15px;
+    }
+
+    .welcome-section > p {
+        margin: auto;
+    }
+
+    .robot {
+        width: 160px;
+        height: 160px;
+    }
+
+    .welcome-section h1 {
+        font-size: 27px;
+    }
+
+    .features {
+        display: none;
+    }
+
+    .chat-card {
+        height: 620px;
+        min-height: 620px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .header {
+        padding: 12px 15px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .brand h2 {
+        font-size: 13px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .back-link {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .main-container {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    .welcome-section {
+        padding: 10px;
+    }
+
+    .robot {
+        width: 135px;
+        height: 135px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .welcome-section > p {
+        font-size: 13px;
+    }
+
+    .chat-card {
+        height: 610px;
+        min-height: 610px;
+        border-radius: 17px;
+    }
+
+    .chat-top {
+        padding: 16px;
+    }
+
+    .chat-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .chat-messages {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 92%;
+        font-size: 12px;
+    }
+
+    .quick-area {
+        padding: 12px;
+    }
+
+    .quick-btn {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .chat-input-area {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .chat-input-area input {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .send-btn {
+        min-width: 65px;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+  <link rel="stylesheet" href="css/multilingual.css">
+</head>
+
+
+<body>
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-logo"><img src="images/logo-main.jpg" alt="شعار معاهد TFM قنا"></div>
+
+        <div>
+            <h2>معاهد TFM قنا</h2>
+            <p>SMART ASSISTANT</p>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-link">
+        العودة للموقع ←
+    </a>
+
+</header>
+
+
+<!-- =================================
+     MAIN CONTENT
+================================= -->
+
+<main class="main-container">
+
+
+    <!-- WELCOME SECTION -->
+
+    <section class="welcome-section">
+
+        <span class="welcome-label">
+            ✨ مساعدك الافتراضي
+        </span>
+
+        <div class="robot-container">
+
+            <svg class="robot" viewBox="0 0 220 220"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <ellipse cx="110" cy="200" rx="65" ry="10"
+                         fill="#dce7ef"/>
+
+                <path d="M110 30 V15"
+                      stroke="#0B2D50"
+                      stroke-width="6"
+                      stroke-linecap="round"/>
+
+                <circle cx="110" cy="12" r="9"
+                        fill="#008C95"/>
+
+                <rect x="31" y="85" width="20" height="55"
+                      rx="10" fill="#008C95"/>
+
+                <rect x="169" y="85" width="20" height="55"
+                      rx="10" fill="#008C95"/>
+
+                <rect x="43" y="38" width="134" height="125"
+                      rx="38" fill="#e8f4fc"
+                      stroke="#0B2D50" stroke-width="5"/>
+
+                <rect x="57" y="56" width="106" height="88"
+                      rx="27" fill="#0B2D50"/>
+
+                <ellipse cx="85" cy="91" rx="9" ry="12"
+                         fill="#ffffff"/>
+
+                <ellipse cx="135" cy="91" rx="9" ry="12"
+                         fill="#ffffff"/>
+
+                <circle cx="87" cy="92" r="4"
+                        fill="#008C95"/>
+
+                <circle cx="137" cy="92" r="4"
+                        fill="#008C95"/>
+
+                <path d="M88 116 Q110 136 132 116"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="4"
+                      stroke-linecap="round"/>
+
+                <rect x="65" y="164" width="90" height="32"
+                      rx="15" fill="#008C95"
+                      stroke="#0B2D50" stroke-width="4"/>
+
+                <circle cx="110" cy="180" r="7"
+                        fill="#ffffff"/>
+
+                <path d="M65 174 L45 155"
+                      stroke="#0B2D50"
+                      stroke-width="9"
+                      stroke-linecap="round"/>
+
+                <path d="M155 174 L177 150"
+                      stroke="#0B2D50"
+                      stroke-width="9"
+                      stroke-linecap="round"/>
+
+                <path d="M25 48 L29 59 L40 63 L29 67 L25 78 L21 67 L10 63 L21 59 Z"
+                      fill="#FF7900"/>
+
+                <path d="M190 35 L194 44 L203 48 L194 52 L190 61 L186 52 L177 48 L186 44 Z"
+                      fill="#008C95"/>
+
+            </svg>
+
+        </div>
+
+        <h1>مرحباً بك! 👋</h1>
+
+        <p>
+            أنا <span class="welcome-highlight">مساعد TFM الذكي</span>،
+            موجود هنا لمساعدتك والإجابة عن استفساراتك المتعلقة بالمعهد
+            والأقسام الدراسية والتقديم والخدمات المختلفة.
+            <br>
+            يسعدني أن أكون جزءاً من رحلتك مع معاهد TFM قنا ❤️
+        </p>
+
+
+        <div class="features">
+
+            <div class="feature">
+                <span class="feature-icon">🎓</span>
+                <span>البرامج والتخصصات الدراسية واللغات المتاحة</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">📝</span>
+                <span>شروط القبول والمؤهلات والأوراق المطلوبة</span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">📍</span>
+                <span>الخدمات الإلكترونية وطرق التواصل الرسمية</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CHAT SECTION -->
+
+    <section class="chat-card">
+
+        <!-- Chat Header -->
+
+        <div class="chat-top">
+
+            <div class="chat-avatar"><img src="images/logo-main.jpg" alt="شعار معاهد TFM قنا" style="width:100%;height:100%;object-fit:contain;border-radius:11px"></div>
+
+            <div>
+                <h3>مساعد TFM</h3>
+                <span class="online">متاح للمساعدة</span>
+            </div>
+
+        </div>
+
+
+        <!-- Messages -->
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="message bot-message">أهلاً بك في معاهد TFM قنا ❤️
+
+أنا مساعدك الافتراضي، ويسعدني مساعدتك.
+
+اختار أحد الأسئلة الموجودة بالأسفل أو اكتب استفسارك مباشرة.</div>
+
+        </div>
+
+
+        <!-- Typing -->
+
+        <div class="typing" id="typing">
+            الروبوت يكتب الآن
+            <span class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </div>
+
+
+        <!-- Quick Questions -->
+
+        <div class="quick-area">
+
+            <p class="quick-title">
+                💡 أسئلة ممكن تساعدك:
+            </p>
+
+            
+<div class="quick-questions">
+  <p>💡 أسئلة ممكن تساعدك:</p>
+
+  <button class="quick-btn" data-question="ما هي الأقسام والتخصصات المتاحة؟">
+    🎓 التخصصات
+  </button>
+
+  <button class="quick-btn" data-question="ما شروط القبول والتقديم؟">
+    📝 القبول والتسجيل
+  </button>
+
+  <button class="quick-btn" data-question="ما الأوراق المطلوبة للتقديم؟">
+    📁 الأوراق المطلوبة
+  </button>
+
+  <button class="quick-btn" data-question="هل يمكن التحويل من معهد آخر؟">
+    🔄 التحويل
+  </button>
+
+  <button class="quick-btn" data-question="ما نظام الدراسة في المعهد؟">
+    📚 نظام الدراسة
+  </button>
+
+  <button class="quick-btn" data-question="ما نظام التقديرات والنقاط في المعهد؟">
+    📊 التقديرات والمعدل
+  </button>
+</div>
+
+        </div>
+
+
+        <!-- Input -->
+
+        <form class="chat-input-area" id="chatForm">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="اكتب استفسارك هنا..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="send-btn">
+                إرسال ➤
+            </button>
+
+        </form>
+
+
+        <!-- Footer -->
+
+        <div class="chat-footer">
+
+            تحتاج إلى مساعدة مباشرة؟
+
+            <a href="https://wa.me/201132318731"
+               target="_blank"
+               rel="noopener noreferrer">
+                تواصل معنا عبر WhatsApp
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- TFM chatbot scripts: data must load before the engine -->
+<script src="js/chatbot-data.js" defer></script>
+<script src="js/chat.js" defer></script>
+
+
+  <script src="js/multilingual.js" defer></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+</body>
+</html>

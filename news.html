@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2d50">
+  <meta name="description" content="آخر أخبار وفعاليات وشراكات معاهد TFM قنا">
+
+  <title>الأخبار والإعلانات | معاهد TFM قنا</title>
+
+  <link rel="icon" href="assets/images/logo-tfm.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- ملفات التصميم الأساسية للموقع -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/multilingual.css">
+
+  <style>
+    /* =====================================
+       TFM NEWS PAGE
+       Brand Colors:
+       Navy: #0B2D50
+       Orange: #F07818
+       Teal: #008C95
+    ===================================== */
+
+    :root {
+      --news-navy: #0B2D50;
+      --news-orange: #F07818;
+      --news-teal: #008C95;
+      --news-bg: #F4F6F9;
+      --news-white: #FFFFFF;
+      --news-text: #25364A;
+      --news-muted: #718096;
+      --news-border: #E3E8EF;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--news-bg);
+    }
+
+    /* HERO */
+
+    .news-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 105px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(240,120,24,.16), transparent 25%),
+        linear-gradient(125deg, #071E36, #0B2D50 65%, #164C70);
+    }
+
+    .news-hero::before,
+    .news-hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .news-hero::before {
+      top: -150px;
+      right: -70px;
+    }
+
+    .news-hero::after {
+      bottom: -180px;
+      left: -60px;
+    }
+
+    .news-hero .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .news-hero .eyebrow {
+      display: inline-block;
+      padding: 7px 19px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 30px;
+      color: #FFD08A;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .news-hero h1 {
+      margin: 0 0 17px;
+      color: #fff;
+      font-size: clamp(34px, 5vw, 53px);
+      font-weight: 900;
+    }
+
+    .news-hero h1 span {
+      color: #F5A044;
+    }
+
+    .news-hero > .wrap > p {
+      max-width: 720px;
+      margin: auto;
+      color: #E1EAF2;
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    .news-hero .breadcrumbs {
+      margin-top: 25px;
+      color: #D7E2EC;
+      font-size: 13px;
+    }
+
+    .news-hero .breadcrumbs a {
+      color: #F5A044;
+      text-decoration: none;
+    }
+
+    /* NEWS SECTION */
+
+    .news-section {
+      position: relative;
+      padding: 75px 0;
+      background: var(--news-bg);
+    }
+
+    .news-section .sec__head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .news-section .sec__head h2 {
+      color: var(--news-navy);
+      font-size: clamp(25px, 4vw, 34px);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .news-section .sec__head h2::after {
+      content: "";
+      display: block;
+      width: 65px;
+      height: 4px;
+      margin: 13px auto 0;
+      border-radius: 5px;
+      background: var(--news-orange);
+    }
+
+    .news-section .sec__head p {
+      color: var(--news-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* NEWS GRID */
+
+    .news-grid--updated {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    /* NEWS CARD */
+
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+      background: var(--news-white);
+      border: 1px solid var(--news-border);
+      border-radius: 18px;
+      box-shadow: 0 7px 24px rgba(11,45,80,.055);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 38px rgba(11,45,80,.13);
+    }
+
+    .news-card__image {
+      position: relative;
+      height: 245px;
+      overflow: hidden;
+      background: #E7EDF3;
+    }
+
+    .news-card__image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .news-card:hover .news-card__image img {
+      transform: scale(1.06);
+    }
+
+    .news-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: var(--news-orange);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 13px rgba(0,0,0,.15);
+    }
+
+    .news-badge--teal {
+      background: var(--news-teal);
+    }
+
+    .news-badge--navy {
+      background: var(--news-navy);
+    }
+
+    .news__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px;
+    }
+
+    .news__meta {
+      margin: 0 0 9px;
+      color: var(--news-orange);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .news-card h3 {
+      margin: 0 0 12px;
+      color: var(--news-navy);
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.7;
+    }
+
+    .news-card .news__body > p:not(.news__meta) {
+      flex: 1;
+      margin: 0 0 17px;
+      color: var(--news-muted);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .news-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--news-navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: color .2s ease;
+    }
+
+    .news-read:hover {
+      color: var(--news-orange);
+    }
+
+    .news-read span {
+      color: var(--news-orange);
+      font-size: 20px;
+      transition: transform .2s ease;
+    }
+
+    .news-read:hover span {
+      transform: translateX(-5px);
+    }
+
+    /* FACEBOOK NOTICE */
+
+    .news-notice {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 38px;
+      padding: 25px 28px;
+      border: 1px solid #DCE5EF;
+      border-right: 5px solid var(--news-orange);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 6px 20px rgba(11,45,80,.05);
+    }
+
+    .notice-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #FFF1E4;
+      color: var(--news-orange);
+      font-size: 23px;
+    }
+
+    .news-notice > div {
+      flex: 1;
+    }
+
+    .news-notice h3 {
+      margin: 0 0 5px;
+      color: var(--news-navy);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .news-notice p {
+      margin: 0;
+      color: var(--news-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .news-notice .btn {
+      display: inline-block;
+      padding: 10px 21px;
+      border-radius: 8px;
+      background: var(--news-navy);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+
+    .news-notice .btn:hover {
+      background: var(--news-orange);
+    }
+
+    /* DETAILS MODAL */
+
+    .news-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5,22,42,.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .news-modal.is-open {
+      display: flex;
+    }
+
+    .news-modal__panel {
+      position: relative;
+      width: min(650px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px;
+      border-top: 5px solid var(--news-orange);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+      animation: newsModalShow .25s ease;
+    }
+
+    @keyframes newsModalShow {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .news-modal__close {
+      position: absolute;
+      top: 13px;
+      left: 14px;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #EDF2F7;
+      color: var(--news-navy);
+      font-size: 25px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .news-modal__close:hover {
+      background: var(--news-orange);
+      color: white;
+    }
+
+    .news-modal__kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--news-orange);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .news-modal__panel h2 {
+      margin: 8px 35px 18px 0;
+      color: var(--news-navy);
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.7;
+    }
+
+    .news-modal__panel p,
+    .news-modal__panel li {
+      color: #536477;
+      font-size: 14px;
+      line-height: 2.1;
+    }
+
+    .news-modal__panel ul {
+      padding-inline-start: 23px;
+    }
+
+    .news-modal__panel li::marker {
+      color: var(--news-orange);
+    }
+
+    .news-modal__panel strong {
+      color: var(--news-navy);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .news-grid--updated {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .news-hero {
+        padding: 65px 0 75px;
+      }
+
+      .news-section {
+        padding: 50px 0;
+      }
+
+      .news-grid--updated {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .news-card__image {
+        height: 250px;
+      }
+
+      .news-notice {
+        flex-wrap: wrap;
+        padding: 20px;
+      }
+
+      .news-notice .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .news-modal__panel {
+        padding: 27px 19px;
+      }
+
+      .news-modal__panel h2 {
+        font-size: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .news-card,
+      .news-card *,
+      .news-modal__panel {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <p class="topbar__slogan">
+      معاهد TFM قنا – خطوة نحو مستقبل أفضل
+    </p>
+
+    <div class="topbar__tools">
+      <a href="index.html#contact">تواصل معنا</a>
+      <a href="index.html#eservices">الخدمات الإلكترونية</a>
+      <a href="https://www.facebook.com/share/1KgYQsszBu/"
+         target="_blank" rel="noopener">فيسبوك</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+
+<header class="site-header" id="header">
+  <div class="navbar">
+    <div class="wrap navbar__in">
+
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo-main.jpg"
+             alt="شعار معاهد TFM قنا">
+      </a>
+
+      <button class="burger" id="burger" type="button"
+              aria-label="فتح القائمة"
+              aria-expanded="false"
+              aria-controls="menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+
+          <li class="has-sub">
+            <button type="button" aria-expanded="false">عن المعهد</button>
+            <ul class="sub">
+              <li><a href="about.html#overview">نبذة عن المعهد</a></li>
+              <li><a href="about.html#vision">الرؤية والرسالة</a></li>
+              <li><a href="leadership.html">كلمات القيادات</a></li>
+            </ul>
+          </li>
+
+          <li><a href="departments.html">التخصصات</a></li>
+          <li><a href="admissions.html">القبول والتسجيل</a></li>
+          <li><a href="student-life.html">الحياة الطلابية</a></li>
+          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="gallery.html">معرض الصور</a></li>
+          <li><a class="nav-contact" href="index.html#contact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- NEWS HERO -->
+
+  <section class="inner-hero news-hero">
+    <div class="wrap">
+
+      <span class="eyebrow">NEWS &amp; UPDATES</span>
+
+      <h1>أخبار <span>TFM</span> قنا</h1>
+
+      <p>
+        تابعوا أحدث أخبار المعهد وفعالياته وإنجازاته
+        وشراكاته التي تصنع فرصًا جديدة لطلابنا.
+      </p>
+
+      <div class="breadcrumbs">
+        <a href="index.html">الرئيسية</a>
+        /
+        <span>الأخبار</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEWS CARDS -->
+
+  <section class="sec news-section">
+    <div class="wrap">
+
+      <header class="sec__head">
+        <h2>آخر أخبار المعهد</h2>
+        <p>
+          أهم الفعاليات والإعلانات والتحديثات من مجتمع TFM قنا.
+        </p>
+      </header>
+
+      <div class="news-grid news-grid--updated">
+
+        <!-- NEWS 1 -->
+
+        <article class="news news-card">
+
+          <div class="news-card__image">
+            <img src="images/سيشن.jpeg"
+                 alt="إعلان يوم التصوير بمعاهد TFM قنا"
+                 loading="lazy">
+
+            <span class="news-badge">فعالية قادمة</span>
+          </div>
+
+          <div class="news__body">
+
+            <p class="news__meta">فعاليات المعهد</p>
+
+            <h3>استعدوا ليوم تصوير مميز!</h3>
+
+            <p>
+              الأحد موعدنا مع يوم مليان صور وذكريات جميلة
+              في معاهد TFM قنا. جهّزوا نفسكم ليوم مميز!
+            </p>
+
+            <button class="news-read" type="button"
+                    data-news="photoshoot">
+              اقرأ التفاصيل <span>←</span>
+            </button>
+
+          </div>
+        </article>
+
+        <!-- NEWS 2 -->
+
+        <article class="news news-card">
+
+          <div class="news-card__image">
+            <img src="images/ميدتيرم.jpeg"
+                 alt="إعلان ظهور نتائج الميدتيرم"
+                 loading="lazy">
+
+            <span class="news-badge news-badge--teal">
+              إعلان مهم
+            </span>
+          </div>
+
+          <div class="news__body">
+
+            <p class="news__meta">شؤون الطلاب</p>
+
+            <h3>نتائج الميدتيرم ظهرت الآن</h3>
+
+            <p>
+              طلابنا الأعزاء، نتائج الميدتيرم أصبحت متاحة.
+              ادخلوا على المنصة لمراجعة نتائجكم.
+            </p>
+
+            <button class="news-read" type="button"
+                    data-news="results">
+              اقرأ التفاصيل <span>←</span>
+            </button>
+
+          </div>
+        </article>
+
+        <!-- NEWS 3 -->
+
+        <article class="news news-card">
+
+          <div class="news-card__image">
+            <img src="images/اتفاقيه.jpeg"
+                 alt="توقيع بروتوكول تعاون مع فندق ذا تيمبل بالأقصر"
+                 loading="lazy">
+
+            <span class="news-badge news-badge--navy">
+              شراكة جديدة
+            </span>
+          </div>
+
+          <div class="news__body">
+
+            <p class="news__meta">تدريب وتأهيل وتوظيف</p>
+
+            <h3>بروتوكول تعاون مع فندق ذا تيمبل بالأقصر</h3>
+
+            <p>
+              خطوة جديدة لدعم التدريب العملي وتأهيل الطلاب
+              لسوق العمل من خلال شراكة مع The Temple Hotel Luxor.
+            </p>
+
+            <button class="news-read" type="button"
+                    data-news="protocol">
+              اقرأ التفاصيل <span>←</span>
+            </button>
+
+          </div>
+        </article>
+
+      </div>
+
+      <!-- FACEBOOK NOTICE -->
+
+      <div class="notice-panel news-notice">
+
+        <span class="notice-icon">✦</span>
+
+        <div>
+          <h3>تابعوا أخبارنا أولاً بأول</h3>
+          <p>
+            تابعوا الصفحة الرسمية للمعهد لمعرفة أحدث الإعلانات والفعاليات.
+          </p>
+        </div>
+
+        <a class="btn btn--navy"
+           href="https://www.facebook.com/share/1KgYQsszBu/"
+           target="_blank"
+           rel="noopener">
+          صفحة فيسبوك
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEWS DETAILS MODAL -->
+
+  <div class="news-modal" id="newsModal" aria-hidden="true">
+
+    <div class="news-modal__panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="newsModalTitle">
+
+      <button class="news-modal__close"
+              type="button"
+              aria-label="إغلاق">
+        ×
+      </button>
+
+      <span class="news-modal__kicker"
+            id="newsModalKicker"></span>
+
+      <h2 id="newsModalTitle"></h2>
+
+      <div id="newsModalBody"></div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contact">
+
+  <div class="wrap footer__grid">
+
+    <div>
+      <span class="footer__logo">
+        <img src="assets/images/logo-main.jpg"
+             alt="شعار معاهد TFM قنا">
+      </span>
+
+      <p>
+        معاهد TFM بقنا: العلوم المالية والإدارية والسياحة والفنادق.
+      </p>
+    </div>
+
+    <nav>
+      <h3>روابط سريعة</h3>
+      <ul>
+        <li><a href="about.html">عن المعهد</a></li>
+        <li><a href="admissions.html">القبول والتسجيل</a></li>
+        <li><a href="student-life.html">الحياة الطلابية</a></li>
+        <li><a href="gallery.html">معرض الصور</a></li>
+      </ul>
+    </nav>
+
+    <nav>
+      <h3>التخصصات</h3>
+      <ul>
+        <li><a href="departments.html#finance">العلوم المالية والإدارية</a></li>
+        <li><a href="departments.html#tourism">السياحة والفنادق</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h3>تواصل معنا</h3>
+      <ul class="contact">
+        <li>☎ <a href="tel:01132318731" dir="ltr">01132318731</a></li>
+        <li>☎ <a href="tel:01132318734" dir="ltr">01132318734</a></li>
+        <li>✉ <a href="https://wa.me/201132318731"
+                 target="_blank" rel="noopener">واتساب</a></li>
+        <li>
+          📍 مدينة غرب قنا – على الطريق الغربي مباشرة عند مدخل قنا،
+          بعد كومباوند جاردينز ساويرس.
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer__bar">
+    <div class="wrap footer__bar-in">
+
+      <span>
+        © <span id="year"></span>
+        معاهد TFM قنا. جميع الحقوق محفوظة.
+      </span>
+
+      <span>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        ·
+        <a href="terms.html">الشروط والأحكام</a>
+      </span>
+
+    </div>
+  </div>
+
+</footer>
+
+<button class="totop" id="toTop" type="button"
+        aria-label="العودة للأعلى">↑</button>
+
+<!-- NEWS INTERACTIONS -->
+
+<script>
+(() => {
+  "use strict";
+
+  const items = {
+
+    photoshoot: {
+      kicker: "فعاليات المعهد",
+      title: "استعدوا ليوم تصوير مميز!",
+      body: `
+        <p>
+          الأحد موعدنا مع يوم تصوير مميز داخل معاهد TFM قنا،
+          لنلتقط صورًا ونصنع ذكريات جميلة مع بعض.
+        </p>
+        <p>
+          جهّزوا نفسكم واختاروا إطلالتكم المميزة،
+          واستعدوا ليوم مليان طاقة وابتسامات!
+        </p>
+      `
+    },
+
+    results: {
+      kicker: "شؤون الطلاب",
+      title: "نتائج الميدتيرم ظهرت الآن",
+      body: `
+        <p>
+          طلابنا الأعزاء، نعلن عن إتاحة نتائج امتحانات الميدتيرم.
+        </p>
+        <p>
+          يمكنكم الدخول إلى المنصة ومراجعة نتائجكم.
+          نتمنى لجميع طلابنا دوام النجاح والتوفيق ومزيدًا من التفوق.
+        </p>
+      `
+    },
+
+    protocol: {
+      kicker: "شراكات وتدريب مهني",
+      title: "بروتوكول تعاون مع فندق ذا تيمبل بالأقصر",
+      body: `
+        <p>
+          في خطوة مهمة لتطوير التدريب والتوظيف، تم توقيع
+          بروتوكول تعاون بين المعهد التكنولوجي للسياحة والفنادق
+          بقنا وفندق <strong>The Temple Hotel Luxor</strong>.
+        </p>
+
+        <p>
+          يهدف التعاون إلى ربط الدراسة بالتطبيق العملي
+          وتأهيل الطلاب والخريجين لمتطلبات سوق العمل، ويشمل:
+        </p>
+
+        <ul>
+          <li>تدريبًا عمليًا داخل أقسام الفندق المختلفة.</li>
+          <li>ورش عمل ومحاضرات وبرامج تأهيل مهني.</li>
+          <li>إتاحة فرص توظيف للطلاب والخريجين المتميزين.</li>
+          <li>مشروعات مشتركة وتبادل الخبرات والاستشارات.</li>
+          <li>شهادات إتمام تدريب للمتدربين.</li>
+        </ul>
+
+        <p>
+          خالص الشكر لإدارة فندق ذا تيمبل بالأقصر على هذه
+          الشراكة المثمرة، ونتطلع إلى تحقيق أقصى استفادة لطلابنا.
+        </p>
+
+        <strong>بروتوكول اليوم… فرصة الغد.</strong>
+      `
+    }
+
+  };
+
+  const modal = document.getElementById("newsModal");
+
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  document.querySelectorAll("[data-news]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const item = items[button.dataset.news];
+
+      if (!item) return;
+
+      document.getElementById("newsModalKicker").textContent =
+        item.kicker;
+
+      document.getElementById("newsModalTitle").textContent =
+        item.title;
+
+      document.getElementById("newsModalBody").innerHTML =
+        item.body;
+
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+
+      modal.querySelector(".news-modal__close").focus();
+    });
+
+  });
+
+  modal.querySelector(".news-modal__close")
+    .addEventListener("click", closeModal);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+  });
+
+})();
+</script>
+
+<!-- SITE SCRIPTS -->
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/multilingual.js" defer></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+</body>
+</html>
